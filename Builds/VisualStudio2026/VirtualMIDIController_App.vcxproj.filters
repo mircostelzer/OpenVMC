@@ -2,6 +2,9 @@
 
 <Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
+    <Filter Include="VirtualMIDIController\GUI">
+      <UniqueIdentifier>{A460163E-548C-AA55-BF31-30A6CEA8F2A6}</UniqueIdentifier>
+    </Filter>
     <Filter Include="VirtualMIDIController\Source">
       <UniqueIdentifier>{39390CB0-5BDD-F2D6-7D13-0EDDC6333121}</UniqueIdentifier>
     </Filter>
@@ -835,6 +838,15 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\..\Source\SceneComponent.cpp">
+      <Filter>VirtualMIDIController\GUI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\ButtonGroup.cpp">
+      <Filter>VirtualMIDIController\GUI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\MidiButton.cpp">
+      <Filter>VirtualMIDIController\GUI</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\Source\ControllerComponent.cpp">
       <Filter>VirtualMIDIController\Source</Filter>
     </ClCompile>
@@ -4032,6 +4044,15 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\Source\SceneComponent.h">
+      <Filter>VirtualMIDIController\GUI</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\ButtonGroup.h">
+      <Filter>VirtualMIDIController\GUI</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\MidiButton.h">
+      <Filter>VirtualMIDIController\GUI</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\Source\ControllerComponent.h">
       <Filter>VirtualMIDIController\Source</Filter>
     </ClInclude>

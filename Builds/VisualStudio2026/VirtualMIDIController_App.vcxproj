@@ -146,6 +146,9 @@
     <Lib/>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="..\..\Source\SceneComponent.cpp"/>
+    <ClCompile Include="..\..\Source\ButtonGroup.cpp"/>
+    <ClCompile Include="..\..\Source\MidiButton.cpp"/>
     <ClCompile Include="..\..\Source\ControllerComponent.cpp"/>
     <ClCompile Include="..\..\Source\Main.cpp"/>
     <ClCompile Include="C:\JUCE\modules\juce_audio_basics\audio_play_head\juce_AudioPlayHead.cpp">
@@ -3139,6 +3142,9 @@
     <ClCompile Include="..\..\JuceLibraryCode\include_juce_midi_ci.cpp"/>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\Source\SceneComponent.h"/>
+    <ClInclude Include="..\..\Source\ButtonGroup.h"/>
+    <ClInclude Include="..\..\Source\MidiButton.h"/>
     <ClInclude Include="..\..\Source\ControllerComponent.h"/>
     <ClInclude Include="C:\JUCE\modules\juce_audio_basics\audio_play_head\juce_AudioPlayHead.h"/>
     <ClInclude Include="C:\JUCE\modules\juce_audio_basics\buffers\juce_AudioChannelSet.h"/>

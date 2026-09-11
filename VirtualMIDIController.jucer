@@ -3,6 +3,16 @@
 <JUCERPROJECT id="XtgQ9v" name="VirtualMIDIController" projectType="guiapp"
               useAppConfig="0" addUsingNamespaceToJuceHeader="0" jucerFormatVersion="1">
   <MAINGROUP id="Vtnp4L" name="VirtualMIDIController">
+    <GROUP id="{A3A77901-76F5-70CF-DF69-34F8254BFC38}" name="GUI">
+      <FILE id="jizi53" name="SceneComponent.cpp" compile="1" resource="0"
+            file="Source/SceneComponent.cpp"/>
+      <FILE id="HseFDC" name="SceneComponent.h" compile="0" resource="0"
+            file="Source/SceneComponent.h"/>
+      <FILE id="dGFXW8" name="ButtonGroup.cpp" compile="1" resource="0" file="Source/ButtonGroup.cpp"/>
+      <FILE id="LksrkV" name="ButtonGroup.h" compile="0" resource="0" file="Source/ButtonGroup.h"/>
+      <FILE id="g8Fno5" name="MidiButton.cpp" compile="1" resource="0" file="Source/MidiButton.cpp"/>
+      <FILE id="CeyVLr" name="MidiButton.h" compile="0" resource="0" file="Source/MidiButton.h"/>
+    </GROUP>
     <GROUP id="{E9D19790-1668-71DA-C3D6-D14A0F9F30BE}" name="Source">
       <FILE id="WRbScz" name="ControllerComponent.cpp" compile="1" resource="0"
             file="Source/ControllerComponent.cpp"/>

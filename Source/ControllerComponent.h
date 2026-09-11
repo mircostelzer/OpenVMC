@@ -11,10 +11,17 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "SceneComponent.h"
+
+const int BUTTON_WIDTH = 80;
+const int BUTTON_HEIGHT = 40;
 
 //==============================================================================
-/*
-*/
+/**
+ * @class ControllerComponent
+ * The main component, handling message transmission and
+ * containing all the other components involved
+ */
 class ControllerComponent  : public juce::Component
 {
 public:
@@ -25,7 +32,12 @@ public:
     void resized() override;
 
 private:
+    void sendMidiMessage();
+
+
     std::unique_ptr<juce::MidiOutput> virtualOutput;
+    juce::TextButton button;
+    SceneComponent scene;
 
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (ControllerComponent)

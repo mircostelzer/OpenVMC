@@ -16,10 +16,26 @@ ControllerComponent::ControllerComponent()
 {
   setOpaque(true);
 
-  virtualOutput = juce::MidiOutput::createNewDevice("My virtual MIDI port");
+  #if LINUX
+
+    virtualOutput = juce::MidiOutput::createNewDevice("My virtual MIDI port");
+
+    if(virtualOutput != nullptr)
+      DBG("Virtual MIDI output created");
   
-  if(virtualOutput != nullptr)
-    DBG("Virtual MIDI output created");
+  #else
+    //loopMIDI configuration used for now on Windows
+    virtualOutput = juce::MidiOutput::openDevice("loopMIDI Output");
+
+    if(virtualOutput != nullptr)
+      DBG("Virtual MIDI output opened");
+
+  #endif
+
+  addAndMakeVisible(button);
+  button.setButtonText("MIDI note");
+  button.onClick = [this] { sendMidiMessage(); };
+
 
   setSize(600, 400);
 }
@@ -35,7 +51,18 @@ void ControllerComponent::paint (juce::Graphics& g)
 
 void ControllerComponent::resized()
 {
-  auto message = juce::MidiMessage::noteOn(1, 50, 0.5f);
-  message.setTimeStamp(juce::Time::getMillisecondCounterHiRes() * 0.001);
-  virtualOutput->sendMessageNow(message);
+  button.setBounds(getWidth()/2 - BUTTON_WIDTH/2, 
+                   getHeight()/2 - BUTTON_HEIGHT/2, 
+                   BUTTON_WIDTH, BUTTON_HEIGHT);
+}
+
+void ControllerComponent::sendMidiMessage()
+{
+  auto messageOn = juce::MidiMessage::noteOn(1, 50, (juce::uint8) 100);
+  messageOn.setTimeStamp(juce::Time::getMillisecondCounterHiRes() * 0.001);
+  virtualOutput->sendMessageNow(messageOn);
+
+  auto messageOff = juce::MidiMessage::noteOff(1, 50);
+  messageOff.setTimeStamp(messageOn.getTimeStamp() + 0.1);
+  virtualOutput->sendMessageNow(messageOff);
 }
