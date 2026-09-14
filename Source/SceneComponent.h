@@ -11,6 +11,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "ButtonGroup.h"
 
 //==============================================================================
 /**
@@ -28,5 +29,7 @@ public:
     void resized() override;
 
 private:
+  juce::OwnedArray<ButtonGroup> buttonGroups;
+
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (SceneComponent)
 };

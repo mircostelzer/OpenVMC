@@ -32,10 +32,11 @@ ControllerComponent::ControllerComponent()
 
   #endif
 
-  addAndMakeVisible(button);
-  button.setButtonText("MIDI note");
-  button.onClick = [this] { sendMidiMessage(); };
+  // addAndMakeVisible(button);
+  // button.setButtonText("MIDI note");
+  // button.onClick = [this] { sendMidiMessage(); };
 
+  addAndMakeVisible(scene);
 
   setSize(600, 400);
 }
@@ -51,9 +52,11 @@ void ControllerComponent::paint (juce::Graphics& g)
 
 void ControllerComponent::resized()
 {
-  button.setBounds(getWidth()/2 - BUTTON_WIDTH/2, 
-                   getHeight()/2 - BUTTON_HEIGHT/2, 
-                   BUTTON_WIDTH, BUTTON_HEIGHT);
+  // button.setBounds(getWidth()/2 - BUTTON_WIDTH/2, 
+  //                  getHeight()/2 - BUTTON_HEIGHT/2, 
+  //                  BUTTON_WIDTH, BUTTON_HEIGHT);
+
+  scene.setBounds(getLocalBounds());
 }
 
 void ControllerComponent::sendMidiMessage()
