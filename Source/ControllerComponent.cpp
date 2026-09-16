@@ -25,7 +25,13 @@ ControllerComponent::ControllerComponent()
   
   #else
     //loopMIDI configuration used for now on Windows
-    virtualOutput = juce::MidiOutput::openDevice("loopMIDI Output");
+    auto outputs = juce::MidiOutput::getAvailableDevices();
+
+    for (auto& output : outputs)
+    {
+        if (output.name == "loopMIDI Port")
+            virtualOutput = juce::MidiOutput::openDevice(output.identifier);
+    }
 
     if(virtualOutput != nullptr)
       DBG("Virtual MIDI output opened");
@@ -64,6 +70,8 @@ void ControllerComponent::sendMidiMessage()
   auto messageOn = juce::MidiMessage::noteOn(1, 50, (juce::uint8) 100);
   messageOn.setTimeStamp(juce::Time::getMillisecondCounterHiRes() * 0.001);
   virtualOutput->sendMessageNow(messageOn);
+
+  DBG("MIDI message sent");
 
   auto messageOff = juce::MidiMessage::noteOff(1, 50);
   messageOff.setTimeStamp(messageOn.getTimeStamp() + 0.1);
