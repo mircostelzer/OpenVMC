@@ -28,6 +28,16 @@ public:
     void paint (juce::Graphics&) override;
     void resized() override;
 
+    int getNumGroups() const noexcept
+    {
+      return buttonGroups.size();
+    }
+
+    ButtonGroup* getGroup(int index) const noexcept
+    { 
+      return buttonGroups[index]; 
+    }
+
 private:
   juce::OwnedArray<ButtonGroup> buttonGroups;
 

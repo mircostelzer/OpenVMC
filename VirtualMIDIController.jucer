@@ -14,6 +14,7 @@
       <FILE id="CeyVLr" name="MidiButton.h" compile="0" resource="0" file="Source/MidiButton.h"/>
     </GROUP>
     <GROUP id="{E9D19790-1668-71DA-C3D6-D14A0F9F30BE}" name="Source">
+      <FILE id="ZS6vSV" name="MidiListener.h" compile="0" resource="0" file="Source/MidiListener.h"/>
       <FILE id="WRbScz" name="ControllerComponent.cpp" compile="1" resource="0"
             file="Source/ControllerComponent.cpp"/>
       <FILE id="ksbZQL" name="ControllerComponent.h" compile="0" resource="0"

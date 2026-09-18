@@ -11,19 +11,31 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "MidiListener.h"
 
 //==============================================================================
 /*
 */
-class MidiButton  : public juce::Component
+class MidiButton  : public juce::TextButton
 {
 public:
-    MidiButton();
+    MidiButton(int note);
     ~MidiButton() override;
 
-    void paint (juce::Graphics&) override;
+    void paintButton (juce::Graphics&, bool, bool) override;
     void resized() override;
 
+    int getNote();
+
+    void addListener(MidiListener* listener) { listeners.add(listener); }
+
 private:
+  int note;
+  juce::ListenerList<MidiListener> listeners;
+
+  void mouseDown(const juce::MouseEvent& e) override;
+
+  void mouseUp(const juce::MouseEvent& e) override;
+
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (MidiButton)
 };

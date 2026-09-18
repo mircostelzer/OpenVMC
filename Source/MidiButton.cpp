@@ -13,7 +13,8 @@
 #include "MidiButton.h"
 
 //==============================================================================
-MidiButton::MidiButton()
+MidiButton::MidiButton(int note)
+: note(note)
 {
   setOpaque(true);
 
@@ -24,15 +25,8 @@ MidiButton::~MidiButton()
 {
 }
 
-void MidiButton::paint (juce::Graphics& g)
+void MidiButton::paintButton (juce::Graphics& g, bool 	shouldDrawButtonAsHighlighted, bool shouldDrawButtonAsDown)
 {
-    /* This demo code just fills the component's background and
-       draws some placeholder text to get you started.
-
-       You should replace everything in this method with your own
-       drawing code..
-    */
-
     g.fillAll (juce::Colours::mediumblue);   // clear the background
 
     g.setColour (juce::Colours::grey);
@@ -46,7 +40,26 @@ void MidiButton::paint (juce::Graphics& g)
 
 void MidiButton::resized()
 {
-    // This method is where you should set the bounds of any child
-    // components that your component contains..
 
+}
+
+int MidiButton::getNote()
+{
+  return note;
+}
+
+void MidiButton::mouseDown(const juce::MouseEvent& e)
+{
+  listeners.call([this](MidiListener& l)
+  {
+    l.midiButtonPressed(note);
+  });
+}
+
+void MidiButton::mouseUp(const juce::MouseEvent& e)
+{
+  listeners.call([this](MidiListener& l)
+  { 
+    l.midiButtonReleased(note);
+  }); 
 }

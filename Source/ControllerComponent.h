@@ -22,7 +22,8 @@ const int BUTTON_HEIGHT = 40;
  * The main component, handling message transmission and
  * containing all the other components involved
  */
-class ControllerComponent  : public juce::Component
+class ControllerComponent  : public juce::Component,
+                             private MidiListener
 {
 public:
     ControllerComponent();
@@ -33,6 +34,8 @@ public:
 
 private:
     void sendMidiMessage();
+    void midiButtonPressed(int note) override;
+    void midiButtonReleased(int note) override;
 
 
     std::unique_ptr<juce::MidiOutput> virtualOutput;

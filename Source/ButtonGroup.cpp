@@ -19,8 +19,10 @@ ButtonGroup::ButtonGroup()
   //test
   for (int i=0; i<5; i++)
   {
-    auto* button = buttons.add(new MidiButton());
+    auto* button = buttons.add(new MidiButton(i));
     addAndMakeVisible(button);
+
+    button->addListener(this);
   }
 
   setSize(800, 50);
@@ -53,4 +55,20 @@ void ButtonGroup::resized()
   {
     buttons[i]->setBounds(i*buttonWidth, 0, buttonWidth, getHeight());
   }
+}
+
+void ButtonGroup::midiButtonPressed(int note)
+{
+  listeners.call([note](MidiListener& l)
+  {
+    l.midiButtonPressed(note);
+  });
+}
+
+void ButtonGroup::midiButtonReleased(int note)
+{
+  listeners.call([note](MidiListener& l)
+  {
+    l.midiButtonReleased(note);
+  });
 }
