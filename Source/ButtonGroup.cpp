@@ -16,20 +16,12 @@ ButtonGroup::ButtonGroup()
 {
   setOpaque(true);
 
-  //test
-  for (int i=0; i<5; i++)
-  {
-    auto* button = buttons.add(new MidiButton(i));
-    addAndMakeVisible(button);
-
-    button->addListener(this);
-  }
-
-  setSize(800, 50);
+  setSize(600, 50);
 }
 
 ButtonGroup::~ButtonGroup()
 {
+  listeners.clear();
 }
 
 void ButtonGroup::paint (juce::Graphics& g)
@@ -45,15 +37,25 @@ void ButtonGroup::paint (juce::Graphics& g)
                 juce::Justification::centredTop, true);   // draw some placeholder text
 }
 
+void ButtonGroup::addButton(MidiButton* button)
+{
+  buttons.add(button);
+  addAndMakeVisible(button);
+  button->addListener(this);
+}
+
 void ButtonGroup::resized()
 {
   int buttonsNum = buttons.size();
 
-  int buttonWidth = static_cast<int> (getWidth()/buttonsNum);
-
-  for (int i=0; i<buttonsNum; i++)
+  if (buttonsNum > 0)
   {
-    buttons[i]->setBounds(i*buttonWidth, 0, buttonWidth, getHeight());
+    int buttonWidth = static_cast<int> (getWidth()/buttonsNum);
+  
+    for (int i=0; i<buttonsNum; i++)
+    {
+      buttons[i]->setBounds(i*buttonWidth, 0, buttonWidth, getHeight());
+    }
   }
 }
 
@@ -70,5 +72,13 @@ void ButtonGroup::midiButtonReleased(int note)
   listeners.call([note](MidiListener& l)
   {
     l.midiButtonReleased(note);
+  });
+}
+
+void ButtonGroup::sliderValueChanged(int ccType, int ccVal)
+{
+  listeners.call([ccType, ccVal](MidiListener& l)
+  {
+    l.sliderValueChanged(ccType, ccVal);
   });
 }

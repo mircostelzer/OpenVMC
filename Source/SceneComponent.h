@@ -38,6 +38,8 @@ public:
       return buttonGroups[index]; 
     }
 
+    void addGroup(ButtonGroup* buttonGroup);
+
 private:
   juce::OwnedArray<ButtonGroup> buttonGroups;
 

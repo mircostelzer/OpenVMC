@@ -23,6 +23,7 @@ MidiButton::MidiButton(int note)
 
 MidiButton::~MidiButton()
 {
+  listeners.clear();
 }
 
 void MidiButton::paintButton (juce::Graphics& g, bool 	shouldDrawButtonAsHighlighted, bool shouldDrawButtonAsDown)

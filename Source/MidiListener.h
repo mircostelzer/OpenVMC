@@ -18,4 +18,7 @@ public:
     virtual void midiButtonPressed(int note) = 0;
 
     virtual void midiButtonReleased(int note) = 0;
+
+    virtual void sliderValueChanged(int ccType, int ccVal) = 0;
+    
 };

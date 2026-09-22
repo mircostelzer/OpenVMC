@@ -146,6 +146,7 @@
     <Lib/>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="..\..\Source\MidiSlider.cpp"/>
     <ClCompile Include="..\..\Source\SceneComponent.cpp"/>
     <ClCompile Include="..\..\Source\ButtonGroup.cpp"/>
     <ClCompile Include="..\..\Source\MidiButton.cpp"/>
@@ -3142,6 +3143,7 @@
     <ClCompile Include="..\..\JuceLibraryCode\include_juce_midi_ci.cpp"/>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\Source\MidiSlider.h"/>
     <ClInclude Include="..\..\Source\SceneComponent.h"/>
     <ClInclude Include="..\..\Source\ButtonGroup.h"/>
     <ClInclude Include="..\..\Source\MidiButton.h"/>

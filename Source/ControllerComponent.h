@@ -33,10 +33,23 @@ public:
     void resized() override;
 
 private:
-    void sendMidiMessage();
+
+    /*
+      ===========================================================================
+
+      Callback handlers for events captured
+      by the buttons and sliders
+    
+      ============================================================================
+    */
+
     void midiButtonPressed(int note) override;
     void midiButtonReleased(int note) override;
+    void sliderValueChanged(int ccType, int ccVal) override;
 
+
+    //Populates the scene with a default configuration of buttons and sliders
+    void populateDefault();
 
     std::unique_ptr<juce::MidiOutput> virtualOutput;
     juce::TextButton button;

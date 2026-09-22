@@ -4,6 +4,8 @@
               useAppConfig="0" addUsingNamespaceToJuceHeader="0" jucerFormatVersion="1">
   <MAINGROUP id="Vtnp4L" name="VirtualMIDIController">
     <GROUP id="{A3A77901-76F5-70CF-DF69-34F8254BFC38}" name="GUI">
+      <FILE id="UeGsJM" name="MidiSlider.cpp" compile="1" resource="0" file="Source/MidiSlider.cpp"/>
+      <FILE id="jt5gpR" name="MidiSlider.h" compile="0" resource="0" file="Source/MidiSlider.h"/>
       <FILE id="jizi53" name="SceneComponent.cpp" compile="1" resource="0"
             file="Source/SceneComponent.cpp"/>
       <FILE id="HseFDC" name="SceneComponent.h" compile="0" resource="0"

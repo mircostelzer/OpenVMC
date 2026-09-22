@@ -14,13 +14,6 @@
 //==============================================================================
 SceneComponent::SceneComponent()
 {
-  //test
-  for (int i=0; i<4; i++)
-  {
-    auto* buttonGroup = buttonGroups.add(new ButtonGroup());
-    addAndMakeVisible(buttonGroup);
-  }
-
   setSize(800, 500);
 }
 
@@ -37,10 +30,19 @@ void SceneComponent::resized()
 {
   int groupsNum = buttonGroups.size();
 
-  int groupHeight = static_cast<int> (getHeight()/groupsNum);
-
-  for (int i=0; i<groupsNum; i++)
+  if (groupsNum > 0)
   {
-    buttonGroups[i]->setBounds(0, i*groupHeight, getWidth(), groupHeight);
+    int groupHeight = static_cast<int> (getHeight()/groupsNum);
+  
+    for (int i=0; i<groupsNum; i++)
+    {
+      buttonGroups[i]->setBounds(0, i*groupHeight, getWidth(), groupHeight);
+    }
   }
+}
+
+void SceneComponent::addGroup(ButtonGroup* buttonGroup)
+{
+  buttonGroups.add(buttonGroup);
+  addAndMakeVisible(buttonGroup);
 }

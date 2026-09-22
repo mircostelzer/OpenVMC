@@ -16,7 +16,7 @@ ControllerComponent::ControllerComponent()
 {
   setOpaque(true);
 
-  #if LINUX
+  #if JUCE_LINUX
 
     virtualOutput = juce::MidiOutput::createNewDevice("My virtual MIDI port");
 
@@ -38,11 +38,7 @@ ControllerComponent::ControllerComponent()
 
   #endif
 
-  //register button listeners
-  for (int i=0; i<scene.getNumGroups(); i++)
-  { 
-    scene.getGroup(i)->addListener(this);
-  }
+  populateDefault();
 
   addAndMakeVisible(scene);
 
@@ -63,17 +59,15 @@ void ControllerComponent::resized()
   scene.setBounds(getLocalBounds());
 }
 
-void ControllerComponent::sendMidiMessage()
-{
-}
-
 void ControllerComponent::midiButtonPressed(int note)
 {
   auto messageOn = juce::MidiMessage::noteOn(1, note, (juce::uint8) 100);
   messageOn.setTimeStamp(juce::Time::getMillisecondCounterHiRes() * 0.001);
   virtualOutput->sendMessageNow(messageOn);
 
-  DBG("Note on message sent");
+  juce::String str = juce::MidiMessage::getMidiNoteName(note, true, true, 4) + " note on message sent";
+
+  DBG(str);
 }
 
 void ControllerComponent::midiButtonReleased(int note)
@@ -82,5 +76,36 @@ void ControllerComponent::midiButtonReleased(int note)
   messageOff.setTimeStamp(juce::Time::getMillisecondCounterHiRes() * 0.001);
   virtualOutput->sendMessageNow(messageOff);
 
-  DBG("Note off message sent");
+  juce::String str = juce::MidiMessage::getMidiNoteName(note, true, true, 4) + " note off message sent";
+
+  DBG(str);
+}
+
+void ControllerComponent::sliderValueChanged(int ccType, int ccVal)
+{
+  auto controlMessage = juce::MidiMessage::controllerEvent(1, ccType, ccVal);
+  controlMessage.setTimeStamp(juce::Time::getMillisecondCounterHiRes() * 0.001);
+  virtualOutput->sendMessageNow(controlMessage);
+}
+
+void ControllerComponent::populateDefault()
+{
+  int rowNum = 5;
+  int colNum = 5;
+
+  int note = 24;
+
+  for (int i=0; i<rowNum; i++)
+  {
+    std::unique_ptr<ButtonGroup> buttonGroup = std::make_unique<ButtonGroup>();
+
+    for (int j = 0; j < colNum; j++)
+    {
+      buttonGroup->addButton(new MidiButton(note++));
+    }
+
+    buttonGroup->addListener(this);
+    scene.addGroup(buttonGroup.release());
+  }
+
 }

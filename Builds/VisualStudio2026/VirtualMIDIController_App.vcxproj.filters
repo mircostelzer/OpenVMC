@@ -838,6 +838,9 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\..\Source\MidiSlider.cpp">
+      <Filter>VirtualMIDIController\GUI</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\Source\SceneComponent.cpp">
       <Filter>VirtualMIDIController\GUI</Filter>
     </ClCompile>
@@ -4044,6 +4047,9 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\Source\MidiSlider.h">
+      <Filter>VirtualMIDIController\GUI</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\Source\SceneComponent.h">
       <Filter>VirtualMIDIController\GUI</Filter>
     </ClInclude>
