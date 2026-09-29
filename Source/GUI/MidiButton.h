@@ -11,7 +11,7 @@
 #pragma once
 
 #include <JuceHeader.h>
-#include "MidiListener.h"
+#include "../MidiButtonListener.h"
 
 //==============================================================================
 /*
@@ -27,11 +27,11 @@ public:
 
     int getNote();
 
-    void addListener(MidiListener* listener) { listeners.add(listener); }
+    void addListener(MidiButtonListener* listener) { listeners.add(listener); }
 
 private:
   int note;
-  juce::ListenerList<MidiListener> listeners;
+  juce::ListenerList<MidiButtonListener> listeners;
 
   void mouseDown(const juce::MouseEvent& e) override;
 

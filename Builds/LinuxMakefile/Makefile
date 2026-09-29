@@ -72,12 +72,15 @@ ifeq ($(CONFIG),Release)
 endif
 
 OBJECTS_APP := \
-  $(JUCE_OBJDIR)/MidiSlider_81adffeb.o \
-  $(JUCE_OBJDIR)/SceneComponent_8df8bcda.o \
-  $(JUCE_OBJDIR)/ButtonGroup_f3532a4e.o \
-  $(JUCE_OBJDIR)/MidiButton_551e1dbc.o \
+  $(JUCE_OBJDIR)/MidiGroup_299f6e4b.o \
+  $(JUCE_OBJDIR)/ButtonGroup_8b639f5a.o \
+  $(JUCE_OBJDIR)/MidiButton_d5e4d730.o \
+  $(JUCE_OBJDIR)/MidiSlider_274b95f.o \
+  $(JUCE_OBJDIR)/SceneComponent_711d9c4e.o \
+  $(JUCE_OBJDIR)/SliderGroup_d7a4c28b.o \
   $(JUCE_OBJDIR)/ControllerComponent_1ae60ea2.o \
   $(JUCE_OBJDIR)/Main_90ebc5c2.o \
+  $(JUCE_OBJDIR)/BinaryData_ce4232d4.o \
   $(JUCE_OBJDIR)/include_juce_audio_basics_8a4e984a.o \
   $(JUCE_OBJDIR)/include_juce_audio_devices_63111d02.o \
   $(JUCE_OBJDIR)/include_juce_audio_formats_15f82001.o \
@@ -122,24 +125,34 @@ $(JUCE_OUTDIR)/$(JUCE_TARGET_APP) : $(OBJECTS_APP) $(JUCE_OBJDIR)/execinfo.cmd $
 	-$(V_AT)mkdir -p $(JUCE_OUTDIR)
 	$(V_AT)$(CXX) -o $(JUCE_OUTDIR)/$(JUCE_TARGET_APP) $(OBJECTS_APP) $(JUCE_LDFLAGS) $(shell cat $(JUCE_OBJDIR)/execinfo.cmd) $(JUCE_LDFLAGS_APP) $(RESOURCES) $(TARGET_ARCH)
 
-$(JUCE_OBJDIR)/MidiSlider_81adffeb.o: ../../Source/MidiSlider.cpp
+$(JUCE_OBJDIR)/MidiGroup_299f6e4b.o: ../../Source/GUI/MidiGroup.cpp
 	-$(V_AT)mkdir -p $(@D)
-	@echo "Compiling MidiSlider.cpp"
+	@echo "Compiling MidiGroup.cpp"
 	$(V_AT)$(CXX) $(JUCE_CXXFLAGS) $(JUCE_CPPFLAGS_APP) $(JUCE_CFLAGS_APP) -o "$@" -c "$<"
 
-$(JUCE_OBJDIR)/SceneComponent_8df8bcda.o: ../../Source/SceneComponent.cpp
-	-$(V_AT)mkdir -p $(@D)
-	@echo "Compiling SceneComponent.cpp"
-	$(V_AT)$(CXX) $(JUCE_CXXFLAGS) $(JUCE_CPPFLAGS_APP) $(JUCE_CFLAGS_APP) -o "$@" -c "$<"
-
-$(JUCE_OBJDIR)/ButtonGroup_f3532a4e.o: ../../Source/ButtonGroup.cpp
+$(JUCE_OBJDIR)/ButtonGroup_8b639f5a.o: ../../Source/GUI/ButtonGroup.cpp
 	-$(V_AT)mkdir -p $(@D)
 	@echo "Compiling ButtonGroup.cpp"
 	$(V_AT)$(CXX) $(JUCE_CXXFLAGS) $(JUCE_CPPFLAGS_APP) $(JUCE_CFLAGS_APP) -o "$@" -c "$<"
 
-$(JUCE_OBJDIR)/MidiButton_551e1dbc.o: ../../Source/MidiButton.cpp
+$(JUCE_OBJDIR)/MidiButton_d5e4d730.o: ../../Source/GUI/MidiButton.cpp
 	-$(V_AT)mkdir -p $(@D)
 	@echo "Compiling MidiButton.cpp"
+	$(V_AT)$(CXX) $(JUCE_CXXFLAGS) $(JUCE_CPPFLAGS_APP) $(JUCE_CFLAGS_APP) -o "$@" -c "$<"
+
+$(JUCE_OBJDIR)/MidiSlider_274b95f.o: ../../Source/GUI/MidiSlider.cpp
+	-$(V_AT)mkdir -p $(@D)
+	@echo "Compiling MidiSlider.cpp"
+	$(V_AT)$(CXX) $(JUCE_CXXFLAGS) $(JUCE_CPPFLAGS_APP) $(JUCE_CFLAGS_APP) -o "$@" -c "$<"
+
+$(JUCE_OBJDIR)/SceneComponent_711d9c4e.o: ../../Source/GUI/SceneComponent.cpp
+	-$(V_AT)mkdir -p $(@D)
+	@echo "Compiling SceneComponent.cpp"
+	$(V_AT)$(CXX) $(JUCE_CXXFLAGS) $(JUCE_CPPFLAGS_APP) $(JUCE_CFLAGS_APP) -o "$@" -c "$<"
+
+$(JUCE_OBJDIR)/SliderGroup_d7a4c28b.o: ../../Source/GUI/SliderGroup.cpp
+	-$(V_AT)mkdir -p $(@D)
+	@echo "Compiling SliderGroup.cpp"
 	$(V_AT)$(CXX) $(JUCE_CXXFLAGS) $(JUCE_CPPFLAGS_APP) $(JUCE_CFLAGS_APP) -o "$@" -c "$<"
 
 $(JUCE_OBJDIR)/ControllerComponent_1ae60ea2.o: ../../Source/ControllerComponent.cpp
@@ -150,6 +163,11 @@ $(JUCE_OBJDIR)/ControllerComponent_1ae60ea2.o: ../../Source/ControllerComponent.
 $(JUCE_OBJDIR)/Main_90ebc5c2.o: ../../Source/Main.cpp
 	-$(V_AT)mkdir -p $(@D)
 	@echo "Compiling Main.cpp"
+	$(V_AT)$(CXX) $(JUCE_CXXFLAGS) $(JUCE_CPPFLAGS_APP) $(JUCE_CFLAGS_APP) -o "$@" -c "$<"
+
+$(JUCE_OBJDIR)/BinaryData_ce4232d4.o: ../../JuceLibraryCode/BinaryData.cpp
+	-$(V_AT)mkdir -p $(@D)
+	@echo "Compiling BinaryData.cpp"
 	$(V_AT)$(CXX) $(JUCE_CXXFLAGS) $(JUCE_CPPFLAGS_APP) $(JUCE_CFLAGS_APP) -o "$@" -c "$<"
 
 $(JUCE_OBJDIR)/include_juce_audio_basics_8a4e984a.o: ../../JuceLibraryCode/include_juce_audio_basics.cpp

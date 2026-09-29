@@ -1,8 +1,8 @@
 /*
   ==============================================================================
 
-    MidiListener.h
-    Created: 17 Sep 2026 3:09:51pm
+    MidiButtonListener
+    Created: 25 Sep 2026 10:51:24am
     Author:  mirco
 
   ==============================================================================
@@ -10,15 +10,12 @@
 
 #pragma once
 
-class MidiListener
+class MidiButtonListener
 {
 public:
-    virtual ~MidiListener() = default;
+    virtual ~MidiButtonListener() = default;
 
     virtual void midiButtonPressed(int note) = 0;
 
     virtual void midiButtonReleased(int note) = 0;
-
-    virtual void sliderValueChanged(int ccType, int ccVal) = 0;
-    
 };

@@ -11,7 +11,7 @@
 #pragma once
 
 #include <JuceHeader.h>
-#include "SceneComponent.h"
+#include "GUI/SceneComponent.h"
 
 const int BUTTON_WIDTH = 80;
 const int BUTTON_HEIGHT = 40;
@@ -23,7 +23,8 @@ const int BUTTON_HEIGHT = 40;
  * containing all the other components involved
  */
 class ControllerComponent  : public juce::Component,
-                             private MidiListener
+                             private MidiButtonListener,
+                             private MidiSliderListener
 {
 public:
     ControllerComponent();

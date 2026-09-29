@@ -28,21 +28,23 @@ void SceneComponent::paint (juce::Graphics& g)
 
 void SceneComponent::resized()
 {
-  int groupsNum = buttonGroups.size();
+  int groupsNum = groups.size();
 
   if (groupsNum > 0)
   {
     int groupHeight = static_cast<int> (getHeight()/groupsNum);
+
+    auto bounds = getLocalBounds();
   
     for (int i=0; i<groupsNum; i++)
     {
-      buttonGroups[i]->setBounds(0, i*groupHeight, getWidth(), groupHeight);
+      groups[i]->setBounds(bounds.removeFromTop(groupHeight));
     }
   }
 }
 
-void SceneComponent::addGroup(ButtonGroup* buttonGroup)
+void SceneComponent::addGroup(MidiGroupBase* buttonGroup)
 {
-  buttonGroups.add(buttonGroup);
+  groups.add(buttonGroup);
   addAndMakeVisible(buttonGroup);
 }

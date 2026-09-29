@@ -12,32 +12,33 @@
 
 #include <JuceHeader.h>
 #include "MidiButton.h"
-#include "MidiListener.h"
+#include "MidiGroup.h"
+#include "../MidiButtonListener.h"
 
 //==============================================================================
 /*
 */
-class ButtonGroup  : public juce::Component,
-                     private MidiListener
+class ButtonGroup  : public MidiGroup<MidiButton>,
+                     private MidiButtonListener
 {
 public:
-    ButtonGroup();
-    ~ButtonGroup() override;
+  ButtonGroup() = default;
 
-    void paint (juce::Graphics&) override;
-    void resized() override;
+    ~ButtonGroup() override
+    {
+      listeners.clear();
+    }
 
     //The button groups forwards the events captured by its buttons to the component that will handle them
-    void addListener(MidiListener* listener) { listeners.add(listener); }
+    void addListener(MidiButtonListener* listener) { listeners.add(listener); }
+
     void addButton(MidiButton* button);
 
 private:
-  juce::OwnedArray<MidiButton> buttons;
-  juce::ListenerList<MidiListener> listeners;
+  juce::ListenerList<MidiButtonListener> listeners;
 
   void midiButtonPressed(int note) override;
   void midiButtonReleased(int note) override;
-  void sliderValueChanged(int ccType, int ccVal) override;
 
   JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (ButtonGroup);
 };

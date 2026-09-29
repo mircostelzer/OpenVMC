@@ -90,7 +90,7 @@ void ControllerComponent::sliderValueChanged(int ccType, int ccVal)
 
 void ControllerComponent::populateDefault()
 {
-  int rowNum = 5;
+  int rowNum = 4;
   int colNum = 5;
 
   int note = 24;
@@ -107,5 +107,15 @@ void ControllerComponent::populateDefault()
     buttonGroup->addListener(this);
     scene.addGroup(buttonGroup.release());
   }
+
+  std::unique_ptr<SliderGroup> sliderGroup = std::make_unique<SliderGroup>();
+
+    for (int j = 0; j < colNum; j++)
+    {
+      sliderGroup->addSlider(new MidiSlider(1));
+    }
+
+    sliderGroup->addListener(this);
+    scene.addGroup(sliderGroup.release());
 
 }

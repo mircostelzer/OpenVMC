@@ -11,7 +11,10 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "MidiGroupBase.h"
+#include "MidiGroup.h"
 #include "ButtonGroup.h"
+#include "SliderGroup.h"
 
 //==============================================================================
 /**
@@ -30,18 +33,18 @@ public:
 
     int getNumGroups() const noexcept
     {
-      return buttonGroups.size();
+      return groups.size();
     }
 
-    ButtonGroup* getGroup(int index) const noexcept
+    MidiGroupBase* getGroup(int index) const noexcept
     { 
-      return buttonGroups[index]; 
+      return groups[index]; 
     }
 
-    void addGroup(ButtonGroup* buttonGroup);
+    void addGroup(MidiGroupBase* buttonGroup);
 
 private:
-  juce::OwnedArray<ButtonGroup> buttonGroups;
+  juce::OwnedArray<MidiGroupBase> groups;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (SceneComponent)
 };

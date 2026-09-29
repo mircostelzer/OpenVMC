@@ -51,7 +51,7 @@ int MidiButton::getNote()
 
 void MidiButton::mouseDown(const juce::MouseEvent& e)
 {
-  listeners.call([this](MidiListener& l)
+  listeners.call([this](MidiButtonListener& l)
   {
     l.midiButtonPressed(note);
   });
@@ -59,7 +59,7 @@ void MidiButton::mouseDown(const juce::MouseEvent& e)
 
 void MidiButton::mouseUp(const juce::MouseEvent& e)
 {
-  listeners.call([this](MidiListener& l)
+  listeners.call([this](MidiButtonListener& l)
   { 
     l.midiButtonReleased(note);
   }); 

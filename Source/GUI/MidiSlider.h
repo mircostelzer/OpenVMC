@@ -11,7 +11,7 @@
 #pragma once
 
 #include <JuceHeader.h>
-#include "MidiListener.h"
+#include "../MidiSliderListener.h"
 
 //==============================================================================
 /*
@@ -22,15 +22,14 @@ public:
     MidiSlider(int ccType);
     ~MidiSlider() override;
 
-    void paint (juce::Graphics&) override;
-    void resized() override;
+    void addListener(MidiSliderListener* listener) { listeners.add(listener); }
 
 private:
-  juce::ListenerList<MidiListener> listeners;
-  int ccType;
-  int ccVal;
+    juce::ListenerList<MidiSliderListener> listeners;
+    int ccType;
+    int ccVal;
 
     void valueChanged() override;
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (MidiSlider)
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (MidiSlider);
 };
