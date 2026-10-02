@@ -16,26 +16,22 @@
 //==============================================================================
 /*
 */
-class MidiButton  : public juce::TextButton
+class MidiButton  : public juce::Button
 {
 public:
     MidiButton(int note);
     ~MidiButton() override;
 
     void paintButton (juce::Graphics&, bool, bool) override;
-    void resized() override;
 
     int getNote();
 
     void addListener(MidiButtonListener* listener) { listeners.add(listener); }
 
-private:
+protected:
   int note;
   juce::ListenerList<MidiButtonListener> listeners;
 
-  void mouseDown(const juce::MouseEvent& e) override;
-
-  void mouseUp(const juce::MouseEvent& e) override;
-
+private:
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (MidiButton)
 };

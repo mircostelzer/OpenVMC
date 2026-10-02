@@ -12,6 +12,9 @@
 
 #include <JuceHeader.h>
 #include "GUI/SceneComponent.h"
+#include "GUI/MidiNoteButton.h"
+#include "GUI/MidiPercussionButton.h"
+#include "GUI/MidiToggleButton.h"
 
 const int BUTTON_WIDTH = 80;
 const int BUTTON_HEIGHT = 40;
@@ -46,6 +49,8 @@ private:
 
     void midiButtonPressed(int note) override;
     void midiButtonReleased(int note) override;
+    void percussionButtonPressed(int note) override;
+    void toggleButtonPressed(int note, bool toggleState) override;
     void sliderValueChanged(int ccType, int ccVal) override;
 
 
@@ -57,5 +62,5 @@ private:
     SceneComponent scene;
 
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (ControllerComponent)
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(ControllerComponent)
 };

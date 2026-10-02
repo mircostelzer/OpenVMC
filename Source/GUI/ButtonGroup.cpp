@@ -34,3 +34,19 @@ void ButtonGroup::midiButtonReleased(int note)
     l.midiButtonReleased(note);
   });
 }
+
+void ButtonGroup::percussionButtonPressed(int note)
+{
+  listeners.call([note](MidiButtonListener& l)
+  {
+    l.percussionButtonPressed(note);
+  });
+}
+
+void ButtonGroup::toggleButtonPressed(int note, bool toggleState)
+{
+  listeners.call([note, toggleState](MidiButtonListener& l)
+  {
+    l.toggleButtonPressed(note, toggleState);
+  });
+}

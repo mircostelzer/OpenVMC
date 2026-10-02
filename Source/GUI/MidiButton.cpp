@@ -14,7 +14,7 @@
 
 //==============================================================================
 MidiButton::MidiButton(int note)
-: note(note)
+: juce::Button(""), note(note)
 {
   setOpaque(true);
 
@@ -39,28 +39,8 @@ void MidiButton::paintButton (juce::Graphics& g, bool 	shouldDrawButtonAsHighlig
                 juce::Justification::centred, true);   // draw some placeholder text
 }
 
-void MidiButton::resized()
-{
-
-}
 
 int MidiButton::getNote()
 {
   return note;
-}
-
-void MidiButton::mouseDown(const juce::MouseEvent& e)
-{
-  listeners.call([this](MidiButtonListener& l)
-  {
-    l.midiButtonPressed(note);
-  });
-}
-
-void MidiButton::mouseUp(const juce::MouseEvent& e)
-{
-  listeners.call([this](MidiButtonListener& l)
-  { 
-    l.midiButtonReleased(note);
-  }); 
 }

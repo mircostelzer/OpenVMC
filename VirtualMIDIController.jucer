@@ -4,6 +4,18 @@
               useAppConfig="0" addUsingNamespaceToJuceHeader="0" jucerFormatVersion="1">
   <MAINGROUP id="Vtnp4L" name="VirtualMIDIController">
     <GROUP id="{A3A77901-76F5-70CF-DF69-34F8254BFC38}" name="GUI">
+      <FILE id="qRpYTh" name="MidiToggleButton.cpp" compile="1" resource="0"
+            file="Source/GUI/MidiToggleButton.cpp"/>
+      <FILE id="cCcewC" name="MidiToggleButton.h" compile="0" resource="0"
+            file="Source/GUI/MidiToggleButton.h"/>
+      <FILE id="g5v59I" name="MidiPercussionButton.cpp" compile="1" resource="0"
+            file="Source/GUI/MidiPercussionButton.cpp"/>
+      <FILE id="v0Z5Hd" name="MidiPercussionButton.h" compile="0" resource="0"
+            file="Source/GUI/MidiPercussionButton.h"/>
+      <FILE id="pckHwA" name="MidiNoteButton.cpp" compile="1" resource="0"
+            file="Source/GUI/MidiNoteButton.cpp"/>
+      <FILE id="I3aIjS" name="MidiNoteButton.h" compile="0" resource="0"
+            file="Source/GUI/MidiNoteButton.h"/>
       <FILE id="bnJAws" name="MidiGroupBase.h" compile="0" resource="0" file="Source/GUI/MidiGroupBase.h"/>
       <FILE id="lKVUj7" name="MidiGroup.cpp" compile="1" resource="0" file="Source/GUI/MidiGroup.cpp"/>
       <FILE id="sTP3Xs" name="MidiGroup.h" compile="0" resource="0" file="Source/GUI/MidiGroup.h"/>

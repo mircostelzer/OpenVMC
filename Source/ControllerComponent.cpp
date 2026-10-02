@@ -81,16 +81,61 @@ void ControllerComponent::midiButtonReleased(int note)
   DBG(str);
 }
 
+void ControllerComponent::percussionButtonPressed(int note)
+{
+  auto messageOn = juce::MidiMessage::noteOn(1, note, (juce::uint8) 100);
+  messageOn.setTimeStamp(juce::Time::getMillisecondCounterHiRes() * 0.001);
+  virtualOutput->sendMessageNow(messageOn);
+
+  juce::String str = juce::MidiMessage::getMidiNoteName(note, true, true, 4) + " note on message sent";
+
+  DBG(str);
+
+  auto messageOff = juce::MidiMessage::noteOff(1, note);
+  messageOff.setTimeStamp(juce::Time::getMillisecondCounterHiRes() * 0.001);
+  virtualOutput->sendMessageNow(messageOff);
+
+  str = juce::MidiMessage::getMidiNoteName(note, true, true, 4) + " note off message sent";
+
+  DBG(str);
+}
+
+void ControllerComponent::toggleButtonPressed(int note, bool toggleState)
+{
+  auto message = juce::MidiMessage::controllerEvent(1, note, (toggleState ? 127 : 0) ); 
+  message.setTimeStamp(juce::Time::getMillisecondCounterHiRes() * 0.001);
+  virtualOutput->sendMessageNow(message);
+
+
+  juce::String name (juce::MidiMessage::getControllerName (message.getControllerNumber()));
+
+  if (name.isEmpty())
+      name = "[" + juce::String (message.getControllerNumber()) + "]";
+
+  juce::String str = juce::String("Controller " + name + ": " + juce::String (message.getControllerValue()));
+
+  DBG(str);
+}
+
 void ControllerComponent::sliderValueChanged(int ccType, int ccVal)
 {
   auto controlMessage = juce::MidiMessage::controllerEvent(1, ccType, ccVal);
   controlMessage.setTimeStamp(juce::Time::getMillisecondCounterHiRes() * 0.001);
   virtualOutput->sendMessageNow(controlMessage);
+
+  juce::String name (juce::MidiMessage::getControllerName (controlMessage.getControllerNumber()));
+
+  if (name.isEmpty())
+      name = "[" + juce::String (controlMessage.getControllerNumber()) + "]";
+
+  juce::String str = juce::String("Controller " + name + ": " + juce::String (controlMessage.getControllerValue()));
+
+  DBG(str);
 }
 
 void ControllerComponent::populateDefault()
 {
-  int rowNum = 4;
+  int rowNum = 2;
   int colNum = 5;
 
   int note = 24;
@@ -101,18 +146,38 @@ void ControllerComponent::populateDefault()
 
     for (int j = 0; j < colNum; j++)
     {
-      buttonGroup->addButton(new MidiButton(note++));
+      buttonGroup->addButton(new MidiNoteButton(note++));
     }
 
     buttonGroup->addListener(this);
     scene.addGroup(buttonGroup.release());
   }
 
+  std::unique_ptr<ButtonGroup> toggleGroup = std::make_unique<ButtonGroup>();
+
+  for (int j = 0; j < colNum; j++)
+  {
+    toggleGroup->addButton(new MidiToggleButton(note++));
+  }
+
+  toggleGroup->addListener(this);
+  scene.addGroup(toggleGroup.release());
+
+  std::unique_ptr<ButtonGroup> percussionGroup = std::make_unique<ButtonGroup>();
+
+    for (int j = 0; j < colNum; j++)
+    {
+      percussionGroup->addButton(new MidiPercussionButton(note++));
+    }
+
+    percussionGroup->addListener(this);
+    scene.addGroup(percussionGroup.release());
+
   std::unique_ptr<SliderGroup> sliderGroup = std::make_unique<SliderGroup>();
 
     for (int j = 0; j < colNum; j++)
     {
-      sliderGroup->addSlider(new MidiSlider(1));
+      sliderGroup->addSlider(new MidiSlider(j));
     }
 
     sliderGroup->addListener(this);
