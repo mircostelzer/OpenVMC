@@ -11,13 +11,13 @@
 #pragma once
 
 #include <JuceHeader.h>
-#include "MidiButton.h"
+#include "../Buttons/MidiButton.h"
 #include "MidiGroup.h"
-#include "../MidiButtonListener.h"
+#include "../../MidiButtonListener.h"
 
-//==============================================================================
-/*
-*/
+/**
+ * @brief Specialized MidiGroup class containing MIDI buttons
+ */
 class ButtonGroup  : public MidiGroup<MidiButton>,
                      private MidiButtonListener
 {

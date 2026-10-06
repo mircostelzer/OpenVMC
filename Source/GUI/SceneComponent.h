@@ -11,14 +11,13 @@
 #pragma once
 
 #include <JuceHeader.h>
-#include "MidiGroupBase.h"
-#include "MidiGroup.h"
-#include "ButtonGroup.h"
-#include "SliderGroup.h"
+#include "Groups/MidiGroupBase.h"
+#include "Groups/MidiGroup.h"
+#include "Groups/ButtonGroup.h"
+#include "Groups/SliderGroup.h"
 
 //==============================================================================
 /**
- * @class SceneComponent
  * Main graphical component, containing all the child components
  * displayed in the scene
 */

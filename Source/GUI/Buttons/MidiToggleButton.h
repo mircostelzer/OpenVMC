@@ -12,14 +12,23 @@
 
 #include "MidiButton.h"
 
+/**
+ * @brief Midi button that implements a toggling behaviour
+ * 
+ * 
+ */
 class MidiToggleButton : public MidiButton
 {
 public:
-  MidiToggleButton(int note) : MidiButton(note) {}
+  MidiToggleButton(int note) : MidiButton(note) 
+  {
+    buttonType = ButtonType::Toggle;
+    setComponentID("toggle");
+  }
   ~MidiToggleButton() = default;
 
 private:
-  //Not toggled
+  //Default not toggled
   bool toggleState = false;
 
   void mouseDown(const juce::MouseEvent& e) override;

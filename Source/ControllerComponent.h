@@ -12,17 +12,18 @@
 
 #include <JuceHeader.h>
 #include "GUI/SceneComponent.h"
-#include "GUI/MidiNoteButton.h"
-#include "GUI/MidiPercussionButton.h"
-#include "GUI/MidiToggleButton.h"
+#include "GUI/Buttons/MidiNoteButton.h"
+#include "GUI/Buttons/MidiPercussionButton.h"
+#include "GUI/Buttons/MidiToggleButton.h"
+#include "GUI/MidiLookAndFeel.h"
 
 const int BUTTON_WIDTH = 80;
 const int BUTTON_HEIGHT = 40;
 
 //==============================================================================
 /**
- * @class ControllerComponent
- * The main component, handling message transmission and
+ * The main component, handling message transmission,
+ * event handling and
  * containing all the other components involved
  */
 class ControllerComponent  : public juce::Component,
@@ -60,6 +61,7 @@ private:
     std::unique_ptr<juce::MidiOutput> virtualOutput;
     juce::TextButton button;
     SceneComponent scene;
+    MidiLookAndFeel midiLookAndFeel;
 
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(ControllerComponent)

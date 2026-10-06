@@ -14,8 +14,9 @@
 #include "MidiGroupBase.h"
 
 //==============================================================================
-/*
-*/
+/**
+ * @brief Template class for a generic MIDI button container
+ */
 template <class MidiElement>
 class MidiGroup  : public MidiGroupBase
 {

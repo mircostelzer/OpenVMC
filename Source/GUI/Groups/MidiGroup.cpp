@@ -10,10 +10,9 @@
 
 #include <JuceHeader.h>
 #include "MidiGroup.h"
-#include "MidiButton.h"
-#include "MidiSlider.h"
+#include "../Buttons/MidiButton.h"
+#include "../MidiSlider.h"
 
-//==============================================================================
 
 template <class MidiElement> void MidiGroup<MidiElement>::paint (juce::Graphics& g)
 {

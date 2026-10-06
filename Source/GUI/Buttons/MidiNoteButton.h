@@ -12,11 +12,20 @@
 
 #include "MidiButton.h"
 
-
+/**
+ * @brief Implements the generic key press of a MIDI controller.
+ * 
+ * A note on is typically generated on press, and a note off
+ * on release
+ */
 class MidiNoteButton : public MidiButton
 {
 public:
-  MidiNoteButton(int note) : MidiButton(note) {}
+  MidiNoteButton(int note) : MidiButton(note)
+  {
+    buttonType = MidiButton::ButtonType::Note;
+    setComponentID("note");
+  }
   ~MidiNoteButton() = default;
 
 private:

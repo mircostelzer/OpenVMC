@@ -11,13 +11,13 @@
 #pragma once
 
 #include <JuceHeader.h>
-#include "MidiSlider.h"
+#include "../MidiSlider.h"
 #include "MidiGroup.h"
-#include "../MidiSliderListener.h"
+#include "../../MidiSliderListener.h"
 
-//==============================================================================
-/*
-*/
+/**
+ * @brief Specialized MidiGroup class containing MIDI sliders
+ */
 class SliderGroup  : public MidiGroup<MidiSlider>,
                      private MidiSliderListener
 {

@@ -2,6 +2,12 @@
 
 <Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
+    <Filter Include="VirtualMIDIController\GUI\Groups">
+      <UniqueIdentifier>{71E82318-EC4E-092A-75F5-C1264B786440}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="VirtualMIDIController\GUI\Buttons">
+      <UniqueIdentifier>{0415A3F1-284F-0083-1A66-A01B11150ADB}</UniqueIdentifier>
+    </Filter>
     <Filter Include="VirtualMIDIController\GUI">
       <UniqueIdentifier>{A460163E-548C-AA55-BF31-30A6CEA8F2A6}</UniqueIdentifier>
     </Filter>
@@ -928,31 +934,34 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\..\Source\GUI\MidiToggleButton.cpp">
+    <ClCompile Include="..\..\Source\GUI\MidiLookAndFeel.cpp">
       <Filter>VirtualMIDIController\GUI</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\Source\GUI\MidiPercussionButton.cpp">
-      <Filter>VirtualMIDIController\GUI</Filter>
+    <ClCompile Include="..\..\Source\GUI\Groups\ButtonGroup.cpp">
+      <Filter>VirtualMIDIController\GUI\Groups</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\Source\GUI\MidiNoteButton.cpp">
-      <Filter>VirtualMIDIController\GUI</Filter>
+    <ClCompile Include="..\..\Source\GUI\Groups\MidiGroup.cpp">
+      <Filter>VirtualMIDIController\GUI\Groups</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\Source\GUI\MidiGroup.cpp">
-      <Filter>VirtualMIDIController\GUI</Filter>
+    <ClCompile Include="..\..\Source\GUI\Groups\SliderGroup.cpp">
+      <Filter>VirtualMIDIController\GUI\Groups</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\Source\GUI\ButtonGroup.cpp">
-      <Filter>VirtualMIDIController\GUI</Filter>
+    <ClCompile Include="..\..\Source\GUI\Buttons\MidiToggleButton.cpp">
+      <Filter>VirtualMIDIController\GUI\Buttons</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\Source\GUI\MidiButton.cpp">
-      <Filter>VirtualMIDIController\GUI</Filter>
+    <ClCompile Include="..\..\Source\GUI\Buttons\MidiButton.cpp">
+      <Filter>VirtualMIDIController\GUI\Buttons</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\GUI\Buttons\MidiPercussionButton.cpp">
+      <Filter>VirtualMIDIController\GUI\Buttons</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\GUI\Buttons\MidiNoteButton.cpp">
+      <Filter>VirtualMIDIController\GUI\Buttons</Filter>
     </ClCompile>
     <ClCompile Include="..\..\Source\GUI\MidiSlider.cpp">
       <Filter>VirtualMIDIController\GUI</Filter>
     </ClCompile>
     <ClCompile Include="..\..\Source\GUI\SceneComponent.cpp">
-      <Filter>VirtualMIDIController\GUI</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\Source\GUI\SliderGroup.cpp">
       <Filter>VirtualMIDIController\GUI</Filter>
     </ClCompile>
     <ClCompile Include="..\..\Source\ControllerComponent.cpp">
@@ -5007,34 +5016,40 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\..\Source\GUI\MidiToggleButton.h">
+    <ClInclude Include="..\..\Source\GUI\MidiLookAndFeel.h">
       <Filter>VirtualMIDIController\GUI</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\Source\GUI\MidiPercussionButton.h">
-      <Filter>VirtualMIDIController\GUI</Filter>
+    <ClInclude Include="..\..\Source\GUI\Groups\ButtonGroup.h">
+      <Filter>VirtualMIDIController\GUI\Groups</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\Source\GUI\MidiNoteButton.h">
-      <Filter>VirtualMIDIController\GUI</Filter>
+    <ClInclude Include="..\..\Source\GUI\Groups\MidiGroup.h">
+      <Filter>VirtualMIDIController\GUI\Groups</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\Source\GUI\MidiGroupBase.h">
-      <Filter>VirtualMIDIController\GUI</Filter>
+    <ClInclude Include="..\..\Source\GUI\Groups\MidiGroupBase.h">
+      <Filter>VirtualMIDIController\GUI\Groups</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\Source\GUI\MidiGroup.h">
+    <ClInclude Include="..\..\Source\GUI\Groups\SliderGroup.h">
+      <Filter>VirtualMIDIController\GUI\Groups</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\GUI\Buttons\MidiButton.h">
+      <Filter>VirtualMIDIController\GUI\Buttons</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\GUI\Buttons\MidiNoteButton.h">
+      <Filter>VirtualMIDIController\GUI\Buttons</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\GUI\Buttons\MidiPercussionButton.h">
+      <Filter>VirtualMIDIController\GUI\Buttons</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\GUI\Buttons\MidiToggleButton.h">
+      <Filter>VirtualMIDIController\GUI\Buttons</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\GUI\MidiTheme.h">
       <Filter>VirtualMIDIController\GUI</Filter>
     </ClInclude>
     <ClInclude Include="..\..\Source\GUI\MidiSlider.h">
       <Filter>VirtualMIDIController\GUI</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\Source\GUI\ButtonGroup.h">
-      <Filter>VirtualMIDIController\GUI</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\Source\GUI\MidiButton.h">
-      <Filter>VirtualMIDIController\GUI</Filter>
-    </ClInclude>
     <ClInclude Include="..\..\Source\GUI\SceneComponent.h">
-      <Filter>VirtualMIDIController\GUI</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\Source\GUI\SliderGroup.h">
       <Filter>VirtualMIDIController\GUI</Filter>
     </ClInclude>
     <ClInclude Include="..\..\Source\MidiSliderListener.h">

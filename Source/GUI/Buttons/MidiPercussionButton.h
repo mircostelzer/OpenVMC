@@ -12,11 +12,18 @@
 
 #include "MidiButton.h"
 
-
+/** 
+ * @brief Triggers a percussion-like event, activated only
+ * when the mouse is pressed
+ */
 class MidiPercussionButton : public MidiButton
 {
 public:
-  MidiPercussionButton(int note) : MidiButton(note) {}
+  MidiPercussionButton(int note) : MidiButton(note) 
+  {
+    buttonType = ButtonType::Percussion;
+    setComponentID("percussion");
+  }
   ~MidiPercussionButton() = default;
 
 private:

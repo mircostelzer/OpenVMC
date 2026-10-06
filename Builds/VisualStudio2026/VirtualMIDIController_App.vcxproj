@@ -146,15 +146,16 @@
     <Lib/>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="..\..\Source\GUI\MidiToggleButton.cpp"/>
-    <ClCompile Include="..\..\Source\GUI\MidiPercussionButton.cpp"/>
-    <ClCompile Include="..\..\Source\GUI\MidiNoteButton.cpp"/>
-    <ClCompile Include="..\..\Source\GUI\MidiGroup.cpp"/>
-    <ClCompile Include="..\..\Source\GUI\ButtonGroup.cpp"/>
-    <ClCompile Include="..\..\Source\GUI\MidiButton.cpp"/>
+    <ClCompile Include="..\..\Source\GUI\MidiLookAndFeel.cpp"/>
+    <ClCompile Include="..\..\Source\GUI\Groups\ButtonGroup.cpp"/>
+    <ClCompile Include="..\..\Source\GUI\Groups\MidiGroup.cpp"/>
+    <ClCompile Include="..\..\Source\GUI\Groups\SliderGroup.cpp"/>
+    <ClCompile Include="..\..\Source\GUI\Buttons\MidiToggleButton.cpp"/>
+    <ClCompile Include="..\..\Source\GUI\Buttons\MidiButton.cpp"/>
+    <ClCompile Include="..\..\Source\GUI\Buttons\MidiPercussionButton.cpp"/>
+    <ClCompile Include="..\..\Source\GUI\Buttons\MidiNoteButton.cpp"/>
     <ClCompile Include="..\..\Source\GUI\MidiSlider.cpp"/>
     <ClCompile Include="..\..\Source\GUI\SceneComponent.cpp"/>
-    <ClCompile Include="..\..\Source\GUI\SliderGroup.cpp"/>
     <ClCompile Include="..\..\Source\ControllerComponent.cpp"/>
     <ClCompile Include="..\..\Source\Main.cpp"/>
     <ClCompile Include="C:\Users\mirco\Downloads\juce-9.0.2-windows\JUCE\modules\juce_audio_basics\audio_play_head\juce_AudioPlayHead.cpp">
@@ -3975,16 +3976,18 @@
     <ClCompile Include="..\..\JuceLibraryCode\include_juce_midi_ci.cpp"/>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\..\Source\GUI\MidiToggleButton.h"/>
-    <ClInclude Include="..\..\Source\GUI\MidiPercussionButton.h"/>
-    <ClInclude Include="..\..\Source\GUI\MidiNoteButton.h"/>
-    <ClInclude Include="..\..\Source\GUI\MidiGroupBase.h"/>
-    <ClInclude Include="..\..\Source\GUI\MidiGroup.h"/>
+    <ClInclude Include="..\..\Source\GUI\MidiLookAndFeel.h"/>
+    <ClInclude Include="..\..\Source\GUI\Groups\ButtonGroup.h"/>
+    <ClInclude Include="..\..\Source\GUI\Groups\MidiGroup.h"/>
+    <ClInclude Include="..\..\Source\GUI\Groups\MidiGroupBase.h"/>
+    <ClInclude Include="..\..\Source\GUI\Groups\SliderGroup.h"/>
+    <ClInclude Include="..\..\Source\GUI\Buttons\MidiButton.h"/>
+    <ClInclude Include="..\..\Source\GUI\Buttons\MidiNoteButton.h"/>
+    <ClInclude Include="..\..\Source\GUI\Buttons\MidiPercussionButton.h"/>
+    <ClInclude Include="..\..\Source\GUI\Buttons\MidiToggleButton.h"/>
+    <ClInclude Include="..\..\Source\GUI\MidiTheme.h"/>
     <ClInclude Include="..\..\Source\GUI\MidiSlider.h"/>
-    <ClInclude Include="..\..\Source\GUI\ButtonGroup.h"/>
-    <ClInclude Include="..\..\Source\GUI\MidiButton.h"/>
     <ClInclude Include="..\..\Source\GUI\SceneComponent.h"/>
-    <ClInclude Include="..\..\Source\GUI\SliderGroup.h"/>
     <ClInclude Include="..\..\Source\MidiSliderListener.h"/>
     <ClInclude Include="..\..\Source\MidiButtonListener.h"/>
     <ClInclude Include="..\..\Source\ControllerComponent.h"/>

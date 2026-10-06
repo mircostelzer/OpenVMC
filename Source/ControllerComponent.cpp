@@ -38,6 +38,8 @@ ControllerComponent::ControllerComponent()
 
   #endif
 
+  setLookAndFeel(&midiLookAndFeel);
+
   populateDefault();
 
   addAndMakeVisible(scene);
@@ -47,6 +49,7 @@ ControllerComponent::ControllerComponent()
 
 ControllerComponent::~ControllerComponent()
 {
+  setLookAndFeel(nullptr);
 }
 
 void ControllerComponent::paint (juce::Graphics& g)

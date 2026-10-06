@@ -13,9 +13,13 @@
 #include <JuceHeader.h>
 #include "../MidiSliderListener.h"
 
-//==============================================================================
-/*
-*/
+/**
+ * @brief Slider responsible for generating MIDI message.
+ * 
+ * This class typically sends control messages (CCs), but it can be
+ * used to set certain values that such as a note velocity, or other
+ * paramaters that are triggered by a separate button
+ */
 class MidiSlider  : public juce::Slider
 {
 public:

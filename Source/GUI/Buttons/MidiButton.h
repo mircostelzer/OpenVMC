@@ -11,11 +11,12 @@
 #pragma once
 
 #include <JuceHeader.h>
-#include "../MidiButtonListener.h"
+#include "../../MidiButtonListener.h"
 
 //==============================================================================
-/*
-*/
+/** 
+ * @brief Abstract representation of a generic MIDI button
+ */
 class MidiButton  : public juce::Button
 {
 public:
@@ -28,9 +29,21 @@ public:
 
     void addListener(MidiButtonListener* listener) { listeners.add(listener); }
 
+  //Expose the button type to draw customized look and feel
+  enum class ButtonType 
+  {
+    Note,
+    Percussion,
+    Toggle,
+    NoType
+  };
+
+  ButtonType getButtonType() { return buttonType; }
+
 protected:
   int note;
   juce::ListenerList<MidiButtonListener> listeners;
+  ButtonType buttonType;
 
 private:
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (MidiButton)
