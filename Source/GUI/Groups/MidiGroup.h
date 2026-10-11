@@ -12,6 +12,7 @@
 
 #include <JuceHeader.h>
 #include "MidiGroupBase.h"
+#include "../MidiTheme.h"
 
 //==============================================================================
 /**

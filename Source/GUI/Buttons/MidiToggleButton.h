@@ -24,6 +24,7 @@ public:
   {
     buttonType = ButtonType::Toggle;
     setComponentID("toggle");
+    setClickingTogglesState(true);
   }
   ~MidiToggleButton() = default;
 

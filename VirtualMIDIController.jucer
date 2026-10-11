@@ -3,45 +3,45 @@
 <JUCERPROJECT id="XtgQ9v" name="VirtualMIDIController" projectType="guiapp"
               useAppConfig="0" addUsingNamespaceToJuceHeader="0" jucerFormatVersion="1">
   <MAINGROUP id="Vtnp4L" name="VirtualMIDIController">
-    <GROUP id="{A3A77901-76F5-70CF-DF69-34F8254BFC38}" name="GUI">
-      <FILE id="C2UCHt" name="MidiLookAndFeel.cpp" compile="1" resource="0"
-            file="Source/GUI/MidiLookAndFeel.cpp"/>
-      <FILE id="yd9JWt" name="MidiLookAndFeel.h" compile="0" resource="0"
-            file="Source/GUI/MidiLookAndFeel.h"/>
-      <GROUP id="{2090C951-5F3B-DD8A-8D09-434A1BFF5463}" name="Groups">
-        <FILE id="O3U66m" name="ButtonGroup.cpp" compile="1" resource="0" file="Source/GUI/Groups/ButtonGroup.cpp"/>
-        <FILE id="FPVbhi" name="ButtonGroup.h" compile="0" resource="0" file="Source/GUI/Groups/ButtonGroup.h"/>
-        <FILE id="wGTyTs" name="MidiGroup.cpp" compile="1" resource="0" file="Source/GUI/Groups/MidiGroup.cpp"/>
-        <FILE id="ZiNsfy" name="MidiGroup.h" compile="0" resource="0" file="Source/GUI/Groups/MidiGroup.h"/>
-        <FILE id="mYkpox" name="MidiGroupBase.h" compile="0" resource="0" file="Source/GUI/Groups/MidiGroupBase.h"/>
-        <FILE id="Pcg4yO" name="SliderGroup.cpp" compile="1" resource="0" file="Source/GUI/Groups/SliderGroup.cpp"/>
-        <FILE id="zSR2XF" name="SliderGroup.h" compile="0" resource="0" file="Source/GUI/Groups/SliderGroup.h"/>
-      </GROUP>
-      <GROUP id="{0436581B-9DF6-04CE-2A68-599E8C405F76}" name="Buttons">
-        <FILE id="RUHQsw" name="MidiButton.h" compile="0" resource="0" file="Source/GUI/Buttons/MidiButton.h"/>
-        <FILE id="r3FzwI" name="MidiNoteButton.h" compile="0" resource="0"
-              file="Source/GUI/Buttons/MidiNoteButton.h"/>
-        <FILE id="hgRt58" name="MidiPercussionButton.h" compile="0" resource="0"
-              file="Source/GUI/Buttons/MidiPercussionButton.h"/>
-        <FILE id="ZfvGQe" name="MidiToggleButton.cpp" compile="1" resource="0"
-              file="Source/GUI/Buttons/MidiToggleButton.cpp"/>
-        <FILE id="aoBmvU" name="MidiToggleButton.h" compile="0" resource="0"
-              file="Source/GUI/Buttons/MidiToggleButton.h"/>
-        <FILE id="wKZHsh" name="MidiButton.cpp" compile="1" resource="0" file="Source/GUI/Buttons/MidiButton.cpp"/>
-        <FILE id="Ri2shH" name="MidiPercussionButton.cpp" compile="1" resource="0"
-              file="Source/GUI/Buttons/MidiPercussionButton.cpp"/>
-        <FILE id="OAWjau" name="MidiNoteButton.cpp" compile="1" resource="0"
-              file="Source/GUI/Buttons/MidiNoteButton.cpp"/>
-      </GROUP>
-      <FILE id="y27pH4" name="MidiTheme.h" compile="0" resource="0" file="Source/GUI/MidiTheme.h"/>
-      <FILE id="S3DUVE" name="MidiSlider.h" compile="0" resource="0" file="Source/GUI/MidiSlider.h"/>
-      <FILE id="tKHycx" name="MidiSlider.cpp" compile="1" resource="0" file="Source/GUI/MidiSlider.cpp"/>
-      <FILE id="bvAXcy" name="SceneComponent.cpp" compile="1" resource="0"
-            file="Source/GUI/SceneComponent.cpp"/>
-      <FILE id="FTAy3E" name="SceneComponent.h" compile="0" resource="0"
-            file="Source/GUI/SceneComponent.h"/>
-    </GROUP>
     <GROUP id="{E9D19790-1668-71DA-C3D6-D14A0F9F30BE}" name="Source">
+      <GROUP id="{A3A77901-76F5-70CF-DF69-34F8254BFC38}" name="GUI">
+        <FILE id="C2UCHt" name="MidiLookAndFeel.cpp" compile="1" resource="0"
+              file="Source/GUI/MidiLookAndFeel.cpp"/>
+        <FILE id="yd9JWt" name="MidiLookAndFeel.h" compile="0" resource="0"
+              file="Source/GUI/MidiLookAndFeel.h"/>
+        <GROUP id="{2090C951-5F3B-DD8A-8D09-434A1BFF5463}" name="Groups">
+          <FILE id="O3U66m" name="ButtonGroup.cpp" compile="1" resource="0" file="Source/GUI/Groups/ButtonGroup.cpp"/>
+          <FILE id="FPVbhi" name="ButtonGroup.h" compile="0" resource="0" file="Source/GUI/Groups/ButtonGroup.h"/>
+          <FILE id="wGTyTs" name="MidiGroup.cpp" compile="1" resource="0" file="Source/GUI/Groups/MidiGroup.cpp"/>
+          <FILE id="ZiNsfy" name="MidiGroup.h" compile="0" resource="0" file="Source/GUI/Groups/MidiGroup.h"/>
+          <FILE id="mYkpox" name="MidiGroupBase.h" compile="0" resource="0" file="Source/GUI/Groups/MidiGroupBase.h"/>
+          <FILE id="Pcg4yO" name="SliderGroup.cpp" compile="1" resource="0" file="Source/GUI/Groups/SliderGroup.cpp"/>
+          <FILE id="zSR2XF" name="SliderGroup.h" compile="0" resource="0" file="Source/GUI/Groups/SliderGroup.h"/>
+        </GROUP>
+        <GROUP id="{0436581B-9DF6-04CE-2A68-599E8C405F76}" name="Buttons">
+          <FILE id="RUHQsw" name="MidiButton.h" compile="0" resource="0" file="Source/GUI/Buttons/MidiButton.h"/>
+          <FILE id="r3FzwI" name="MidiNoteButton.h" compile="0" resource="0"
+                file="Source/GUI/Buttons/MidiNoteButton.h"/>
+          <FILE id="hgRt58" name="MidiPercussionButton.h" compile="0" resource="0"
+                file="Source/GUI/Buttons/MidiPercussionButton.h"/>
+          <FILE id="ZfvGQe" name="MidiToggleButton.cpp" compile="1" resource="0"
+                file="Source/GUI/Buttons/MidiToggleButton.cpp"/>
+          <FILE id="aoBmvU" name="MidiToggleButton.h" compile="0" resource="0"
+                file="Source/GUI/Buttons/MidiToggleButton.h"/>
+          <FILE id="wKZHsh" name="MidiButton.cpp" compile="1" resource="0" file="Source/GUI/Buttons/MidiButton.cpp"/>
+          <FILE id="Ri2shH" name="MidiPercussionButton.cpp" compile="1" resource="0"
+                file="Source/GUI/Buttons/MidiPercussionButton.cpp"/>
+          <FILE id="OAWjau" name="MidiNoteButton.cpp" compile="1" resource="0"
+                file="Source/GUI/Buttons/MidiNoteButton.cpp"/>
+        </GROUP>
+        <FILE id="y27pH4" name="MidiTheme.h" compile="0" resource="0" file="Source/GUI/MidiTheme.h"/>
+        <FILE id="S3DUVE" name="MidiSlider.h" compile="0" resource="0" file="Source/GUI/MidiSlider.h"/>
+        <FILE id="tKHycx" name="MidiSlider.cpp" compile="1" resource="0" file="Source/GUI/MidiSlider.cpp"/>
+        <FILE id="bvAXcy" name="SceneComponent.cpp" compile="1" resource="0"
+              file="Source/GUI/SceneComponent.cpp"/>
+        <FILE id="FTAy3E" name="SceneComponent.h" compile="0" resource="0"
+              file="Source/GUI/SceneComponent.h"/>
+      </GROUP>
       <FILE id="ilUuKp" name="MidiSliderListener.h" compile="0" resource="1"
             file="Source/MidiSliderListener.h"/>
       <FILE id="IKAJqb" name="MidiButtonListener.h" compile="0" resource="1"

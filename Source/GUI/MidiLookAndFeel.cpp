@@ -58,6 +58,8 @@ void MidiLookAndFeel::drawPercussionButton(
     bool highlighted,
     bool pressed)
 {
+    g.fillAll(MidiTheme::background);
+
     auto bounds = button.getLocalBounds().toFloat().reduced(5.0f);
 
     const auto accent = MidiTheme::cyan;
@@ -138,6 +140,8 @@ void MidiLookAndFeel::drawNoteButton(
     bool highlighted,
     bool pressed)
 {
+    g.fillAll(MidiTheme::background);
+
     auto bounds = button.getLocalBounds().toFloat().reduced(4.0f);
 
     auto colour = pressed
@@ -281,11 +285,11 @@ void MidiLookAndFeel::drawRotarySlider(
             / (numberOfTicks - 1);
 
         const float tickAngle =
-            rotaryStartAngle
+            rotaryStartAngle - 1.57f
             + p * (rotaryEndAngle - rotaryStartAngle);
 
-        const float innerRadius = radius + 10.0f;
-        const float outerRadius = radius + 13.0f;
+        const float innerRadius = radius + 8.0f;
+        const float outerRadius = radius + 11.0f;
 
         const float x1 =
             centre.x + std::cos(tickAngle) * innerRadius;
@@ -312,10 +316,10 @@ void MidiLookAndFeel::drawRotarySlider(
     const float pointerLength = radius * 0.65f;
 
     const float pointerX =
-        centre.x + std::cos(angle) * pointerLength;
+        centre.x + std::cos(angle - 1.57f) * pointerLength;
 
     const float pointerY =
-        centre.y + std::sin(angle) * pointerLength;
+        centre.y + std::sin(angle - 1.57f) * pointerLength;
 
     g.setColour(juce::Colours::white);
 
@@ -342,6 +346,8 @@ void MidiLookAndFeel::drawToggleButton(
     bool highlighted,
     bool pressed)
 {
+    g.fillAll(MidiTheme::background);
+
     auto bounds =
         button.getLocalBounds()
               .toFloat()

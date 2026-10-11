@@ -11,6 +11,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "MidiTheme.h"
 #include "Groups/MidiGroupBase.h"
 #include "Groups/MidiGroup.h"
 #include "Groups/ButtonGroup.h"

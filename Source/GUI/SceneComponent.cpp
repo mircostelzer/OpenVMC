@@ -23,7 +23,7 @@ SceneComponent::~SceneComponent()
 
 void SceneComponent::paint (juce::Graphics& g)
 {
-  g.fillAll (getLookAndFeel().findColour (juce::ResizableWindow::backgroundColourId));   // clear the background
+  g.fillAll (MidiTheme::background);
 }
 
 void SceneComponent::resized()

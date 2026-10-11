@@ -19,7 +19,7 @@ MidiSlider::MidiSlider(int ccType)
   setRange(0, 127, 1);
   setValue(ccVal);
   setTextBoxStyle(juce::Slider::TextBoxBelow, true, 50, 10);
-  setSliderStyle(juce::Slider::Rotary);
+  setSliderStyle(juce::Slider::RotaryVerticalDrag);
 }
 
 MidiSlider::~MidiSlider()
