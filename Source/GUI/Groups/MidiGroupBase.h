@@ -12,6 +12,11 @@
 
 #include <JuceHeader.h>
 
+/**
+ * Base class for the container groups.
+ * Allows to specialize the containers with templates while
+ * hiding away the implementation details from the scene 
+ */
 class MidiGroupBase : public juce::Component
 {
 public:

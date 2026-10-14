@@ -10,6 +10,9 @@
 
 #pragma once
 
+/**
+ * @brief Custom listener for MIDI sliders actions
+ */
 class MidiSliderListener
 {
 public:

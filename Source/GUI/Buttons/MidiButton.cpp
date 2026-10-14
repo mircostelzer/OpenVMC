@@ -12,9 +12,13 @@
 #include <JuceHeader.h>
 #include "MidiButton.h"
 
-//==============================================================================
-MidiButton::MidiButton(int note)
-: juce::Button(""), note(note), buttonType(ButtonType::NoType)
+/**
+ * Initialize the generic button with an initial value
+ * @param value integer from 0 to 127, can represent a note
+ * or a CC number
+ */
+MidiButton::MidiButton(int value)
+: juce::Button(""), value(value), buttonType(ButtonType::NoType)
 {
   setOpaque(true);
 
@@ -26,7 +30,12 @@ MidiButton::~MidiButton()
   listeners.clear();
 }
 
-void MidiButton::paintButton (juce::Graphics& g, bool 	shouldDrawButtonAsHighlighted, bool shouldDrawButtonAsDown)
+/**
+ * The function needs to be overriden from the generic Juce button.
+ * We hence take the custom LookAndFeel class and use it to draw
+ * the button based on their type
+ */
+void MidiButton::paintButton (juce::Graphics& g, bool shouldDrawButtonAsHighlighted, bool shouldDrawButtonAsDown)
 {
     auto& lookAndFeel = getLookAndFeel();
 
@@ -36,7 +45,7 @@ void MidiButton::paintButton (juce::Graphics& g, bool 	shouldDrawButtonAsHighlig
 }
 
 
-int MidiButton::getNote()
+int MidiButton::getValue()
 {
-  return note;
+  return value;
 }

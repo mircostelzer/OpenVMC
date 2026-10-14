@@ -10,6 +10,9 @@
 
 #pragma once
 
+/**
+ * @brief Custom listener for MIDI buttons actions
+ */
 class MidiButtonListener
 {
 public:

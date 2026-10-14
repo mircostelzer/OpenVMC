@@ -11,7 +11,7 @@
 #include <JuceHeader.h>
 #include "MidiSlider.h"
 
-//==============================================================================
+
 MidiSlider::MidiSlider(int ccType)
 : ccType(ccType)
 {

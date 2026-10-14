@@ -406,8 +406,7 @@ void MidiLookAndFeel::drawToggleButton(
            : MidiTheme::text);
 
     g.setFont(
-        juce::Font(14.0f,
-                   juce::Font::bold));
+        juce::Font(juce::FontOptions(14.f, juce::Font::bold)));
 
     g.drawText(
         on ? "ON" : "OFF",

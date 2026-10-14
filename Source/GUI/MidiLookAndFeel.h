@@ -14,6 +14,10 @@
 #include "MidiTheme.h"
 #include "Buttons/MidiButton.h"
 
+/**
+ * Custom class with modern, launchpad style visual
+ * for MIDI buttons and sliders
+ */
 class MidiLookAndFeel : public juce::LookAndFeel_V4
 {
 public:

@@ -26,6 +26,9 @@ void SceneComponent::paint (juce::Graphics& g)
   g.fillAll (MidiTheme::background);
 }
 
+/**
+ * Groups are resized to fit vertically with equal height
+ */
 void SceneComponent::resized()
 {
   int groupsNum = groups.size();
@@ -43,8 +46,8 @@ void SceneComponent::resized()
   }
 }
 
-void SceneComponent::addGroup(MidiGroupBase* buttonGroup)
+void SceneComponent::addGroup(MidiGroupBase* group)
 {
-  groups.add(buttonGroup);
-  addAndMakeVisible(buttonGroup);
+  groups.add(group);
+  addAndMakeVisible(group);
 }

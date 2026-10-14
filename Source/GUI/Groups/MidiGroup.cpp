@@ -22,6 +22,10 @@ template <class MidiElement> void MidiGroup<MidiElement>::paint (juce::Graphics&
     g.drawRect (getLocalBounds(), 1);   // draw an outline around the component
 }
 
+/**
+ * Resize all the components inside the group so that they fit
+ * in one row, with equal size for each one
+ */
 template <class MidiElement> void MidiGroup<MidiElement>::resized()
 {
   int elementsNum = elements.size();

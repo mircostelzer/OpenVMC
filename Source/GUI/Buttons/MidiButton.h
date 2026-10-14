@@ -20,12 +20,12 @@
 class MidiButton  : public juce::Button
 {
 public:
-    MidiButton(int note);
+    MidiButton(int value);
     ~MidiButton() override;
 
     void paintButton (juce::Graphics&, bool, bool) override;
 
-    int getNote();
+    int getValue();
 
     void addListener(MidiButtonListener* listener) { listeners.add(listener); }
 
@@ -41,7 +41,8 @@ public:
   ButtonType getButtonType() { return buttonType; }
 
 protected:
-  int note;
+  //can be a note or a CC number
+  int value;
   juce::ListenerList<MidiButtonListener> listeners;
   ButtonType buttonType;
 

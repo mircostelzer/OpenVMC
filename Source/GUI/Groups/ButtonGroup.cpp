@@ -43,10 +43,10 @@ void ButtonGroup::percussionButtonPressed(int note)
   });
 }
 
-void ButtonGroup::toggleButtonPressed(int note, bool toggleState)
+void ButtonGroup::toggleButtonPressed(int value, bool toggleState)
 {
-  listeners.call([note, toggleState](MidiButtonListener& l)
+  listeners.call([value, toggleState](MidiButtonListener& l)
   {
-    l.toggleButtonPressed(note, toggleState);
+    l.toggleButtonPressed(value, toggleState);
   });
 }

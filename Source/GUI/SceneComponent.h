@@ -41,7 +41,7 @@ public:
       return groups[index]; 
     }
 
-    void addGroup(MidiGroupBase* buttonGroup);
+    void addGroup(MidiGroupBase* group);
 
 private:
   juce::OwnedArray<MidiGroupBase> groups;

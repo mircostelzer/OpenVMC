@@ -40,7 +40,7 @@ private:
   void midiButtonPressed(int note) override;
   void midiButtonReleased(int note) override;
   void percussionButtonPressed(int note) override;
-  void toggleButtonPressed(int note, bool toggleState) override;
+  void toggleButtonPressed(int value, bool toggleState) override;
 
   JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (ButtonGroup);
 };

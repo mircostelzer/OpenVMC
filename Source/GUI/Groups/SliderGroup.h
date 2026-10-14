@@ -29,6 +29,7 @@ public:
       listeners.clear();
     }
 
+    //Events are captured from the sliders and forwarded to the parent component 
     void addListener(MidiSliderListener* listener) { listeners.add(listener); }
 
     void addSlider(MidiSlider* slider);

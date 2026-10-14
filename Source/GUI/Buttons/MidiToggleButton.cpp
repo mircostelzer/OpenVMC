@@ -10,16 +10,24 @@
 
 #include "MidiToggleButton.h"
 
-void MidiToggleButton::mouseDown(const juce::MouseEvent& e)
-{
-  /*
-   * We need to flip the toggle state manually with a dedicated variable,
-   * since the default JUCE methods won't flip the state before the
-   * mouseDown() callback, but only before the clicked() one
-  */
-  toggleState = !toggleState;
-  listeners.call([this](MidiButtonListener& l)
+/**
+ * Initialize the toggle button by either passing a note
+ * or a CC number
+ */
+MidiToggleButton::MidiToggleButton(int value) : MidiButton(value) 
   {
-    l.toggleButtonPressed(note, toggleState);
-  });
-}
+    buttonType = ButtonType::Toggle;
+    setComponentID("toggle");
+
+    //flip the toggle state and call the clicked() function automatically on mouse down
+    setClickingTogglesState(true);
+    setTriggeredOnMouseDown(true);
+
+    onClick = [this]
+      {
+        listeners.call([this](MidiButtonListener& l)
+        {
+          l.toggleButtonPressed(getValue(), getToggleState());
+        });
+      };
+  }

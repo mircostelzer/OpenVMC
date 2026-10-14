@@ -23,8 +23,7 @@ const int BUTTON_HEIGHT = 40;
 //==============================================================================
 /**
  * The main component, handling message transmission,
- * event handling and
- * containing all the other components involved
+ * event handling and containing all the other components involved
  */
 class ControllerComponent  : public juce::Component,
                              private MidiButtonListener,
@@ -51,7 +50,7 @@ private:
     void midiButtonPressed(int note) override;
     void midiButtonReleased(int note) override;
     void percussionButtonPressed(int note) override;
-    void toggleButtonPressed(int note, bool toggleState) override;
+    void toggleButtonPressed(int value, bool toggleState) override;
     void sliderValueChanged(int ccType, int ccVal) override;
 
 

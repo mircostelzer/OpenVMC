@@ -103,9 +103,9 @@ void ControllerComponent::percussionButtonPressed(int note)
   DBG(str);
 }
 
-void ControllerComponent::toggleButtonPressed(int note, bool toggleState)
+void ControllerComponent::toggleButtonPressed(int value, bool toggleState)
 {
-  auto message = juce::MidiMessage::controllerEvent(1, note, (toggleState ? 127 : 0) ); 
+  auto message = juce::MidiMessage::controllerEvent(1, value, (toggleState ? 127 : 0) ); 
   message.setTimeStamp(juce::Time::getMillisecondCounterHiRes() * 0.001);
   virtualOutput->sendMessageNow(message);
 

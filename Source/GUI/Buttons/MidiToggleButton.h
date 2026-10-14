@@ -15,23 +15,12 @@
 /**
  * @brief Midi button that implements a toggling behaviour
  * 
- * 
+ * This button can either turn on/off an effect or
+ * a sustained sound
  */
 class MidiToggleButton : public MidiButton
 {
 public:
-  MidiToggleButton(int note) : MidiButton(note) 
-  {
-    buttonType = ButtonType::Toggle;
-    setComponentID("toggle");
-    setClickingTogglesState(true);
-  }
+  MidiToggleButton(int value);
   ~MidiToggleButton() = default;
-
-private:
-  //Default not toggled
-  bool toggleState = false;
-
-  void mouseDown(const juce::MouseEvent& e) override;
-
 };

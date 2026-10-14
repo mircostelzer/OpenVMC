@@ -14,6 +14,6 @@ void MidiPercussionButton::mouseDown(const juce::MouseEvent& e)
 {
   listeners.call([this](MidiButtonListener& l)
   {
-    l.percussionButtonPressed(note);
+    l.percussionButtonPressed(value);
   });
 }
