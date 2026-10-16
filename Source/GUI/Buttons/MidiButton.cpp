@@ -23,6 +23,8 @@ MidiButton::MidiButton(int value)
   setOpaque(true);
 
   setSize(50, 50);
+
+  setTriggeredOnMouseDown(true);
 }
 
 MidiButton::~MidiButton()

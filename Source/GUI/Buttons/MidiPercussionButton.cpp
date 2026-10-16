@@ -10,10 +10,16 @@
 
 #include "MidiPercussionButton.h"
 
-void MidiPercussionButton::mouseDown(const juce::MouseEvent& e)
-{
-  listeners.call([this](MidiButtonListener& l)
+MidiPercussionButton::MidiPercussionButton(int note) : MidiButton(note) 
   {
-    l.percussionButtonPressed(value);
-  });
-}
+    buttonType = ButtonType::Percussion;
+    setComponentID("percussion");
+
+    onClick = [this]
+    {
+      listeners.call([this](MidiButtonListener& l)
+      {
+        l.percussionButtonPressed(getValue());
+      });
+    };
+  }

@@ -19,15 +19,7 @@
 class MidiPercussionButton : public MidiButton
 {
 public:
-  MidiPercussionButton(int note) : MidiButton(note) 
-  {
-    buttonType = ButtonType::Percussion;
-    setComponentID("percussion");
-  }
+  MidiPercussionButton(int note);
   ~MidiPercussionButton() = default;
-
-private:
-
-  void mouseDown(const juce::MouseEvent& e) override;
 
 };

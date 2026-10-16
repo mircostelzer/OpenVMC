@@ -17,9 +17,6 @@
 template <class MidiElement> void MidiGroup<MidiElement>::paint (juce::Graphics& g)
 {
     g.fillAll (MidiTheme::background);   // clear the background
-
-    g.setColour (juce::Colours::grey);
-    g.drawRect (getLocalBounds(), 1);   // draw an outline around the component
 }
 
 /**

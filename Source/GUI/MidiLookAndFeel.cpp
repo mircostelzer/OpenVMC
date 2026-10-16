@@ -12,20 +12,15 @@
 
 MidiLookAndFeel::MidiLookAndFeel()
 {
-    setColour(juce::TextButton::textColourOffId,
-              MidiTheme::text);
+    setColour(juce::TextButton::textColourOffId, MidiTheme::text);
 
-    setColour(juce::TextButton::textColourOnId,
-              MidiTheme::text);
+    setColour(juce::TextButton::textColourOnId, MidiTheme::text);
 
-    setColour(juce::Slider::textBoxTextColourId,
-              MidiTheme::text);
+    setColour(juce::Slider::textBoxTextColourId, MidiTheme::red);
 
-    setColour(juce::Slider::textBoxBackgroundColourId,
-              MidiTheme::panel);
+    setColour(juce::Slider::textBoxBackgroundColourId, MidiTheme::panel);
 
-    setColour(juce::Slider::textBoxOutlineColourId,
-              juce::Colours::transparentBlack);
+    setColour(juce::Slider::textBoxOutlineColourId, MidiTheme::panel);
 }
 
 void MidiLookAndFeel::drawButtonBackground(
@@ -72,13 +67,8 @@ void MidiLookAndFeel::drawPercussionButton(
     {
         for (int i = 4; i >= 1; --i)
         {
-            g.setColour(accent.withAlpha(
-                pressed ? 0.08f : 0.04f));
-
-            g.drawRoundedRectangle(
-                bounds.expanded((float) i * 2.0f),
-                8.0f,
-                2.0f);
+            g.setColour(accent.withAlpha(pressed ? 0.08f : 0.04f));
+            g.drawRoundedRectangle(bounds.expanded((float) i * 2.0f), 8.0f, 2.0f);
         }
     }
 
@@ -91,15 +81,9 @@ void MidiLookAndFeel::drawPercussionButton(
 
     auto frame = bounds.reduced(2.0f);
 
-    g.setColour(
-        (highlighted || pressed)
-            ? accent
-            : juce::Colour(0xff45515f));
+    g.setColour((highlighted || pressed) ? accent : juce::Colour(0xff45515f));
 
-    g.drawRoundedRectangle(
-        frame,
-        7.0f,
-        pressed ? 3.0f : 2.0f);
+    g.drawRoundedRectangle(frame, 7.0f, pressed ? 3.0f : 2.0f);
 
     // -----------------------------
     // Inner button
@@ -107,14 +91,14 @@ void MidiLookAndFeel::drawPercussionButton(
 
     auto inner = frame.reduced(4.0f);
 
-    juce::ColourGradient gradient(
-        pressed
+    auto gradientColour = pressed
             ? juce::Colour(0xff303a45)
-            : juce::Colour(0xff252d36),
+            : juce::Colour(0xff252d36);
 
+    juce::ColourGradient gradient(
+        gradientColour,
         inner.getX(),
         inner.getY(),
-
         juce::Colour(0xff14191f),
         inner.getRight(),
         inner.getBottom(),
@@ -125,13 +109,9 @@ void MidiLookAndFeel::drawPercussionButton(
     g.fillRoundedRectangle(inner, 5.0f);
 
     // Small highlight
-    g.setColour(accent.withAlpha(
-        pressed ? 0.8f : 0.15f));
+    g.setColour(accent.withAlpha(pressed ? 0.8f : 0.15f));
 
-    g.drawRoundedRectangle(
-        inner.reduced(1.0f),
-        4.0f,
-        1.0f);
+    g.drawRoundedRectangle(inner.reduced(1.0f), 4.0f, 1.0f);
 }
 
 void MidiLookAndFeel::drawNoteButton(
@@ -144,7 +124,8 @@ void MidiLookAndFeel::drawNoteButton(
 
     auto bounds = button.getLocalBounds().toFloat().reduced(4.0f);
 
-    auto colour = pressed
+    auto bodyColour = 
+        pressed
         ? MidiTheme::buttonPressed
         : highlighted
             ? MidiTheme::buttonDarkHover
@@ -153,16 +134,14 @@ void MidiLookAndFeel::drawNoteButton(
     // Shadow
     g.setColour(juce::Colours::black.withAlpha(0.6f));
 
-    g.fillRoundedRectangle(
-        bounds.translated(0.0f, 2.0f),
-        6.0f);
+    g.fillRoundedRectangle(bounds.translated(0.0f, 2.0f), 6.0f);
 
     // Main body
     juce::ColourGradient gradient(
-        colour.brighter(0.15f),
+        bodyColour.brighter(0.15f),
         bounds.getX(),
         bounds.getY(),
-        colour.darker(0.25f),
+        bodyColour.darker(0.25f),
         bounds.getX(),
         bounds.getBottom(),
         false);
@@ -172,15 +151,9 @@ void MidiLookAndFeel::drawNoteButton(
     g.fillRoundedRectangle(bounds, 6.0f);
 
     // Border
-    g.setColour(
-        pressed
-            ? MidiTheme::blue
-            : juce::Colour(0xff4d5966));
+    g.setColour(pressed ? MidiTheme::red : juce::Colour(0xff4d5966));
 
-    g.drawRoundedRectangle(
-        bounds,
-        6.0f,
-        pressed ? 2.0f : 1.0f);
+    g.drawRoundedRectangle(bounds, 6.0f, pressed ? 2.0f : 1.0f);
 }
 
 void MidiLookAndFeel::drawRotarySlider(
@@ -200,10 +173,9 @@ void MidiLookAndFeel::drawRotarySlider(
         (float) width,
         (float) height);
 
-    const float size =
-        juce::jmin(bounds.getWidth(), bounds.getHeight());
+    const float size = juce::jmin(bounds.getWidth(), bounds.getHeight());
 
-    const float radius = size * 0.38f;
+    const float radius = size * 0.35f;
 
     const auto centre = bounds.getCentre();
 
@@ -247,7 +219,7 @@ void MidiLookAndFeel::drawRotarySlider(
     const float angle =
         rotaryStartAngle
         + sliderPosProportional
-          * (rotaryEndAngle - rotaryStartAngle);
+        * (rotaryEndAngle - rotaryStartAngle);
 
     juce::Path valueArc;
 
@@ -273,40 +245,27 @@ void MidiLookAndFeel::drawRotarySlider(
     // Tick marks
     // -----------------------------
 
-    g.setColour(
-        MidiTheme::secondaryText.withAlpha(0.5f));
+    g.setColour(MidiTheme::secondaryText.withAlpha(0.5f));
 
     constexpr int numberOfTicks = 11;
 
     for (int i = 0; i < numberOfTicks; ++i)
     {
-        const float p =
-            static_cast<float>(i)
-            / (numberOfTicks - 1);
+        const float p = static_cast<float>(i) / (numberOfTicks - 1);
 
         const float tickAngle =
             rotaryStartAngle - 1.57f
             + p * (rotaryEndAngle - rotaryStartAngle);
 
-        const float innerRadius = radius + 8.0f;
-        const float outerRadius = radius + 11.0f;
+        const float innerRadius = radius + 9.0f;
+        const float outerRadius = radius + 13.0f;
 
-        const float x1 =
-            centre.x + std::cos(tickAngle) * innerRadius;
+        const float x1 = centre.x + std::cos(tickAngle) * innerRadius;
+        const float y1 = centre.y + std::sin(tickAngle) * innerRadius;
+        const float x2 = centre.x + std::cos(tickAngle) * outerRadius;
+        const float y2 = centre.y + std::sin(tickAngle) * outerRadius;
 
-        const float y1 =
-            centre.y + std::sin(tickAngle) * innerRadius;
-
-        const float x2 =
-            centre.x + std::cos(tickAngle) * outerRadius;
-
-        const float y2 =
-            centre.y + std::sin(tickAngle) * outerRadius;
-
-        g.drawLine(
-            x1, y1,
-            x2, y2,
-            1.0f);
+        g.drawLine( x1, y1, x2, y2, 1.0f);
     }
 
     // -----------------------------
@@ -315,11 +274,9 @@ void MidiLookAndFeel::drawRotarySlider(
 
     const float pointerLength = radius * 0.65f;
 
-    const float pointerX =
-        centre.x + std::cos(angle - 1.57f) * pointerLength;
+    const float pointerX = centre.x + std::cos(angle - 1.57f) * pointerLength;
 
-    const float pointerY =
-        centre.y + std::sin(angle - 1.57f) * pointerLength;
+    const float pointerY = centre.y + std::sin(angle - 1.57f) * pointerLength;
 
     g.setColour(juce::Colours::white);
 
