@@ -29,11 +29,15 @@ public:
     void addListener(MidiSliderListener* listener) { listeners.add(listener); }
 
 private:
+
+    void valueChanged() override;
+
     juce::ListenerList<MidiSliderListener> listeners;
     int ccType;
     int ccVal;
 
-    void valueChanged() override;
+    //flag used when switching to edit mode
+    bool isEditable = false;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (MidiSlider);
 };

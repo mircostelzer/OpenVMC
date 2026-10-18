@@ -17,8 +17,11 @@
  * @param value integer from 0 to 127, can represent a note
  * or a CC number
  */
-MidiButton::MidiButton(int value)
-: juce::Button(""), value(value), buttonType(ButtonType::NoType)
+MidiButton::MidiButton(int value, int velocity)
+: juce::Button(""), 
+  value(value), 
+  buttonType(ButtonType::NoType), 
+  velocity(velocity)
 {
   setOpaque(true);
 
@@ -27,10 +30,6 @@ MidiButton::MidiButton(int value)
   setTriggeredOnMouseDown(true);
 }
 
-MidiButton::~MidiButton()
-{
-  listeners.clear();
-}
 
 /**
  * The function needs to be overriden from the generic Juce button.
@@ -44,10 +43,4 @@ void MidiButton::paintButton (juce::Graphics& g, bool shouldDrawButtonAsHighligh
     lookAndFeel.drawButtonBackground(g, *this, findColour(juce::TextButton::buttonColourId),
         shouldDrawButtonAsHighlighted,
         shouldDrawButtonAsDown);
-}
-
-
-int MidiButton::getValue()
-{
-  return value;
 }

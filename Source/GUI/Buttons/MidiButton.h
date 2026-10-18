@@ -17,15 +17,16 @@
 /** 
  * @brief Abstract representation of a generic MIDI button
  */
-class MidiButton  : public juce::Button
+class MidiButton : public juce::Button
 {
 public:
-    MidiButton(int value);
-    ~MidiButton() override;
+    MidiButton(int value, int velocity = 100);
+    ~MidiButton() override
+    {
+      listeners.clear();
+    }
 
     void paintButton (juce::Graphics&, bool, bool) override;
-
-    int getValue();
 
     void addListener(MidiButtonListener* listener) { listeners.add(listener); }
 
@@ -38,13 +39,31 @@ public:
     NoType
   };
 
+  /*
+    =================================================
+    Getters and setters
+    =================================================
+  */
+
   ButtonType getButtonType() { return buttonType; }
+
+  int getValue() { return value; }
+
+  void setValue(int newValue) { value = newValue; }
+
+  int getVelocity() { return velocity; }
+
+  void setVelocity(int newVelocity) { velocity = newVelocity; }
 
 protected:
   //can be a note or a CC number
   int value;
+  int velocity;
   juce::ListenerList<MidiButtonListener> listeners;
   ButtonType buttonType;
+
+  //flag used when switching to edit mode
+  bool isEditable = false;
 
 private:
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (MidiButton)

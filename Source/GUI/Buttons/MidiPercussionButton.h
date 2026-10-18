@@ -21,5 +21,4 @@ class MidiPercussionButton : public MidiButton
 public:
   MidiPercussionButton(int note);
   ~MidiPercussionButton() = default;
-
 };
