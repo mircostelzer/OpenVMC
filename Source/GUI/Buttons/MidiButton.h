@@ -55,6 +55,10 @@ public:
 
   void setVelocity(int newVelocity) { velocity = newVelocity; }
 
+  bool isEditable() { return editable; }
+
+  void setEditable(bool newEditable) { editable = newEditable; }
+
 protected:
   //can be a note or a CC number
   int value;
@@ -63,7 +67,7 @@ protected:
   ButtonType buttonType;
 
   //flag used when switching to edit mode
-  bool isEditable = false;
+  bool editable = false;
 
 private:
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (MidiButton)

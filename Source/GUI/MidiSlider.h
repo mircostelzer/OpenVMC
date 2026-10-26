@@ -28,6 +28,24 @@ public:
 
     void addListener(MidiSliderListener* listener) { listeners.add(listener); }
 
+  /*
+    =================================================
+    Getters and setters
+    =================================================
+  */
+
+  int getValue() { return ccVal; }
+
+  void setValue(int newValue) { ccVal = newValue; }
+
+  int getCCType() { return ccType; }
+
+  void setCCType(int newType) { ccType = newType; }
+
+  bool isEditable() { return editable; }
+
+  void setEditable(bool newEditable) { editable = newEditable; }
+
 private:
 
     void valueChanged() override;
@@ -37,7 +55,7 @@ private:
     int ccVal;
 
     //flag used when switching to edit mode
-    bool isEditable = false;
+    bool editable = false;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (MidiSlider);
 };

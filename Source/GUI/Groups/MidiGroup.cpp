@@ -40,5 +40,13 @@ template <class MidiElement> void MidiGroup<MidiElement>::resized()
 
 }
 
+template <class MidiElement> void MidiGroup<MidiElement>::setEditable(bool newEditable)
+{
+  for (auto element : elements)
+  {
+    element->setEditable(newEditable);
+  }
+}
+
 template class MidiGroup<MidiButton>;
 template class MidiGroup<MidiSlider>;

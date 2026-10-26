@@ -21,4 +21,6 @@ class MidiGroupBase : public juce::Component
 {
 public:
   ~MidiGroupBase() = default;
+
+  virtual void setEditable(bool newEditable) = 0;
 };

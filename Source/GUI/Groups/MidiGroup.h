@@ -39,6 +39,8 @@ public:
       addAndMakeVisible(element);
     }
 
+    void setEditable(bool newEditable) override;
+
 private:
     juce::OwnedArray<MidiElement> elements;
 

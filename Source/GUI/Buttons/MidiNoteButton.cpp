@@ -15,7 +15,7 @@ void MidiNoteButton::mouseDown(const juce::MouseEvent& e)
   //allow proper button state management
   MidiButton::mouseDown(e);
 
-  if (isEditable) //Edit mode
+  if (isEditable()) //Edit mode
     return;
   else  //Normal behaviour 
   {
@@ -31,7 +31,7 @@ void MidiNoteButton::mouseUp(const juce::MouseEvent& e)
   //allow proper button state management
   MidiButton::mouseUp(e);
 
-  if (isEditable && e.mods.isRightButtonDown()) //Edit mode
+  if (isEditable() && e.mods.isRightButtonDown()) //Edit mode
   {
     juce::PopupMenu noteSubMenu;
     juce::PopupMenu velocitySubMenu;

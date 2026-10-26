@@ -45,6 +45,12 @@ public:
 
 private:
   juce::OwnedArray<MidiGroupBase> groups;
+  juce::Component header;
+  juce::TextButton editButton;
+
+  bool editable = false;
+
+  void switchMode();
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (SceneComponent)
 };
