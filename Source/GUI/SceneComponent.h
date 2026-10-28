@@ -47,6 +47,7 @@ private:
   juce::OwnedArray<MidiGroupBase> groups;
   juce::Component header;
   juce::TextButton editButton;
+  juce::Label modeLabel;
 
   bool editable = false;
 

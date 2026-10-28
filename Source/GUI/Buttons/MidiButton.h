@@ -12,12 +12,14 @@
 
 #include <JuceHeader.h>
 #include "../../MidiButtonListener.h"
+#include "../MidiEditable.h"
 
 //==============================================================================
 /** 
  * @brief Abstract representation of a generic MIDI button
  */
-class MidiButton : public juce::Button
+class MidiButton : public juce::Button,
+                   protected MidiEditable
 {
 public:
     MidiButton(int value, int velocity = 100);
@@ -47,19 +49,20 @@ public:
 
   ButtonType getButtonType() { return buttonType; }
 
-  int getValue() { return value; }
+  int getValue() override { return value; }
 
-  void setValue(int newValue) { value = newValue; }
+  void setValue(int newValue) override { value = newValue; }
 
-  int getVelocity() { return velocity; }
+  int getVelocity() override { return velocity; }
 
-  void setVelocity(int newVelocity) { velocity = newVelocity; }
+  void setVelocity(int newVelocity) override { velocity = newVelocity; }
 
   bool isEditable() { return editable; }
 
   void setEditable(bool newEditable) { editable = newEditable; }
 
 protected:
+
   //can be a note or a CC number
   int value;
   int velocity;

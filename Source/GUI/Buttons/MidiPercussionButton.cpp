@@ -14,12 +14,28 @@ MidiPercussionButton::MidiPercussionButton(int note) : MidiButton(note)
   {
     buttonType = ButtonType::Percussion;
     setComponentID("percussion");
-
-    onClick = [this]
-    {
-      listeners.call([this](MidiButtonListener& l)
-      {
-        l.percussionButtonPressed(getValue());
-      });
-    };
   }
+
+void MidiPercussionButton::mouseDown(const juce::MouseEvent &e)
+{
+  if (isEditable())
+    return;
+ 
+  //allow proper button state management
+  MidiButton::mouseDown(e);
+  listeners.call([this](MidiButtonListener& l)
+    {
+      l.percussionButtonPressed(getValue());
+    });
+}
+
+void MidiPercussionButton::mouseUp(const juce::MouseEvent &e)
+{
+  //allow proper button state management
+  MidiButton::mouseDown(e);
+
+  if (isEditable()) //Edit mode
+  {
+    editModeHandler(e);
+  }
+}

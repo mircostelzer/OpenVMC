@@ -146,6 +146,7 @@
     <Lib/>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="..\..\Source\GUI\MidiEditable.cpp"/>
     <ClCompile Include="..\..\Source\GUI\MidiLookAndFeel.cpp"/>
     <ClCompile Include="..\..\Source\GUI\Groups\ButtonGroup.cpp"/>
     <ClCompile Include="..\..\Source\GUI\Groups\MidiGroup.cpp"/>
@@ -3979,6 +3980,7 @@
     <ClCompile Include="..\..\JuceLibraryCode\include_juce_midi_ci.cpp"/>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\Source\GUI\MidiEditable.h"/>
     <ClInclude Include="..\..\Source\GUI\MidiLookAndFeel.h"/>
     <ClInclude Include="..\..\Source\GUI\Groups\ButtonGroup.h"/>
     <ClInclude Include="..\..\Source\GUI\Groups\MidiGroup.h"/>

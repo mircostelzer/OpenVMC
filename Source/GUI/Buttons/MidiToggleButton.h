@@ -23,4 +23,11 @@ class MidiToggleButton : public MidiButton
 public:
   MidiToggleButton(int value);
   ~MidiToggleButton() = default;
+
+private:
+
+  void mouseDown(const juce::MouseEvent& e) override;
+
+  void mouseUp(const juce::MouseEvent& e) override;
+
 };

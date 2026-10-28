@@ -15,19 +15,31 @@
  * or a CC number
  */
 MidiToggleButton::MidiToggleButton(int value) : MidiButton(value) 
+{
+  buttonType = ButtonType::Toggle;
+  setComponentID("toggle");
+
+  //flip the toggle state and call the clicked() function automatically on mouse down
+  setClickingTogglesState(true);
+}
+
+void MidiToggleButton::mouseDown(const juce::MouseEvent &e)
+{ 
+  if (isEditable())
+    return;
+    
+  //allow proper button state management
+  MidiButton::mouseDown(e);
+  listeners.call([this](MidiButtonListener& l)
+    {
+      l.toggleButtonPressed(getValue(), getToggleState());
+    });
+}
+
+void MidiToggleButton::mouseUp(const juce::MouseEvent &e)
+{
+  if (isEditable()) //Edit mode
   {
-    buttonType = ButtonType::Toggle;
-    setComponentID("toggle");
-
-    //flip the toggle state and call the clicked() function automatically on mouse down
-    setClickingTogglesState(true);
-    setTriggeredOnMouseDown(true);
-
-    onClick = [this]
-      {
-        listeners.call([this](MidiButtonListener& l)
-        {
-          l.toggleButtonPressed(getValue(), getToggleState());
-        });
-      };
+    editModeHandler(e);
   }
+}

@@ -18,13 +18,14 @@ SceneComponent::SceneComponent()
 
   addAndMakeVisible(header);
   addAndMakeVisible(editButton);
+  addAndMakeVisible(modeLabel);
+
+  modeLabel.setText("Play Mode: click on the Edit button to change the panel configuration.", 
+                      juce::NotificationType::dontSendNotification);
 
   auto &buttonLookAndFeel = juce::LookAndFeel_V4::getDefaultLookAndFeel();
-
   editButton.setLookAndFeel(&buttonLookAndFeel);
-
   editButton.setButtonText("Edit");
-
   editButton.onClick = [this] 
     {
       switchMode();
@@ -49,7 +50,9 @@ void SceneComponent::resized()
 
   header.setBounds(bounds.removeFromTop((int) (getHeight()/8)));
 
-  editButton.setBounds(5, 5, 80, 30);
+  editButton.setBounds(getWidth() - 90, 10, 80, 30);
+
+  modeLabel.setBounds(5, 10, 400, 30);
 
   int groupsNum = groups.size();
 
@@ -72,8 +75,24 @@ void SceneComponent::addGroup(MidiGroupBase* group)
 
 void SceneComponent::switchMode()
 {
+  //flip GUI state
   editable = !editable;
 
+  //change header elements
+  if (editable)
+  {
+    modeLabel.setText("Edit Mode: Right click any button or slider to change its parameters.", 
+                      juce::NotificationType::dontSendNotification);
+    editButton.setButtonText("Play");
+  }
+  else
+  {
+    modeLabel.setText("Play Mode: click on the Edit button to change the panel configuration.", 
+                      juce::NotificationType::dontSendNotification);
+    editButton.setButtonText("Edit");
+  }
+
+  //forward state to children
   for (int i=0; i<groups.size(); i++)
   {
     groups[i]->setEditable(editable);

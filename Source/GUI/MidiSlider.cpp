@@ -17,7 +17,7 @@ MidiSlider::MidiSlider(int ccType)
 {
   ccVal = 0;
   setRange(0, 127, 1);
-  setValue(ccVal);
+  juce::Slider::setValue(ccVal);
   setTextBoxStyle(juce::Slider::NoTextBox, true, 0, 0);
   setSliderStyle(juce::Slider::RotaryVerticalDrag);
 }
@@ -29,9 +29,18 @@ MidiSlider::~MidiSlider()
 
 void MidiSlider::valueChanged()
 {
-  ccVal = static_cast<int> (getValue());
+  ccVal = static_cast<int> (juce::Slider::getValue());
   listeners.call([this](MidiSliderListener& l)
   {
     l.sliderValueChanged(ccType, ccVal);
   });
+}
+
+void MidiSlider::mouseUp(const juce::MouseEvent &e)
+{
+  if (isEditable()) //Edit mode
+  {
+    editModeHandler(e);
+  }
+
 }

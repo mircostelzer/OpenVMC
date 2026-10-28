@@ -5,6 +5,9 @@
   <MAINGROUP id="Vtnp4L" name="VirtualMIDIController">
     <GROUP id="{E9D19790-1668-71DA-C3D6-D14A0F9F30BE}" name="Source">
       <GROUP id="{A3A77901-76F5-70CF-DF69-34F8254BFC38}" name="GUI">
+        <FILE id="uexYqg" name="MidiEditable.cpp" compile="1" resource="0"
+              file="Source/GUI/MidiEditable.cpp"/>
+        <FILE id="UzwvqX" name="MidiEditable.h" compile="0" resource="0" file="Source/GUI/MidiEditable.h"/>
         <FILE id="C2UCHt" name="MidiLookAndFeel.cpp" compile="1" resource="0"
               file="Source/GUI/MidiLookAndFeel.cpp"/>
         <FILE id="yd9JWt" name="MidiLookAndFeel.h" compile="0" resource="0"

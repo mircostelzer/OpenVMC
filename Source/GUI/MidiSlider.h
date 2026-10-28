@@ -12,6 +12,7 @@
 
 #include <JuceHeader.h>
 #include "../MidiSliderListener.h"
+#include "MidiEditable.h"
 
 /**
  * @brief Slider responsible for generating MIDI message.
@@ -20,7 +21,8 @@
  * used to set certain values that such as a note velocity, or other
  * paramaters that are triggered by a separate button
  */
-class MidiSlider  : public juce::Slider
+class MidiSlider  : public juce::Slider,
+                    protected MidiEditable
 {
 public:
     MidiSlider(int ccType);
@@ -34,9 +36,9 @@ public:
     =================================================
   */
 
-  int getValue() { return ccVal; }
+  int getCCValue() { return ccVal; }
 
-  void setValue(int newValue) { ccVal = newValue; }
+  void setCCValue(int newValue) { ccVal = newValue; }
 
   int getCCType() { return ccType; }
 
@@ -49,6 +51,8 @@ public:
 private:
 
     void valueChanged() override;
+
+    void mouseUp(const juce::MouseEvent &e) override;
 
     juce::ListenerList<MidiSliderListener> listeners;
     int ccType;

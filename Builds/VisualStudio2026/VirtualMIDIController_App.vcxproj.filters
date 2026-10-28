@@ -934,6 +934,9 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\..\Source\GUI\MidiEditable.cpp">
+      <Filter>VirtualMIDIController\Source\GUI</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\Source\GUI\MidiLookAndFeel.cpp">
       <Filter>VirtualMIDIController\Source\GUI</Filter>
     </ClCompile>
@@ -5019,6 +5022,9 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\Source\GUI\MidiEditable.h">
+      <Filter>VirtualMIDIController\Source\GUI</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\Source\GUI\MidiLookAndFeel.h">
       <Filter>VirtualMIDIController\Source\GUI</Filter>
     </ClInclude>
