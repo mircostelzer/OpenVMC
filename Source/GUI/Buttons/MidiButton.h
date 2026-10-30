@@ -19,7 +19,7 @@
  * @brief Abstract representation of a generic MIDI button
  */
 class MidiButton : public juce::Button,
-                   protected MidiEditable
+                   public MidiEditable
 {
 public:
     MidiButton(int value, int velocity = 100);
@@ -57,10 +57,6 @@ public:
 
   void setVelocity(int newVelocity) override { velocity = newVelocity; }
 
-  bool isEditable() { return editable; }
-
-  void setEditable(bool newEditable) { editable = newEditable; }
-
 protected:
 
   //can be a note or a CC number
@@ -68,9 +64,6 @@ protected:
   int velocity;
   juce::ListenerList<MidiButtonListener> listeners;
   ButtonType buttonType;
-
-  //flag used when switching to edit mode
-  bool editable = false;
 
 private:
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (MidiButton)

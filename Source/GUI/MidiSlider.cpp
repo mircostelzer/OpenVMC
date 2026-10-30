@@ -15,6 +15,7 @@
 MidiSlider::MidiSlider(int ccType)
 : ccType(ccType)
 {
+  messageType = MidiEditable::MessageType::CC;
   ccVal = 0;
   setRange(0, 127, 1);
   juce::Slider::setValue(ccVal);
@@ -42,5 +43,12 @@ void MidiSlider::mouseUp(const juce::MouseEvent &e)
   {
     editModeHandler(e);
   }
+}
 
+void MidiSlider::mouseDrag(const juce::MouseEvent &e)
+{
+  if (isEditable()) //Avoid modification during edit mode
+    return;
+
+  juce::Slider::mouseDrag(e);
 }

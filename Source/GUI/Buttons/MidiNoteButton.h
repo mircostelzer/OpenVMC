@@ -25,6 +25,7 @@ public:
   {
     buttonType = MidiButton::ButtonType::Note;
     setComponentID("note");
+    messageType = MidiEditable::MessageType::Note;
   }
   ~MidiNoteButton() = default;
 

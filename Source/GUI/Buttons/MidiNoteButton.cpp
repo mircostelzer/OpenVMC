@@ -12,13 +12,13 @@
 
 void MidiNoteButton::mouseDown(const juce::MouseEvent& e)
 {
-  //allow proper button state management
-  MidiButton::mouseDown(e);
-
   if (isEditable()) //Edit mode
     return;
+ 
+  //Normal behaviour
+  //allow proper button state management
+  MidiButton::mouseDown(e);
   
-  //Normal behaviour 
   listeners.call([this](MidiButtonListener& l)
   {
     l.midiButtonPressed(value);
@@ -27,15 +27,15 @@ void MidiNoteButton::mouseDown(const juce::MouseEvent& e)
 
 void MidiNoteButton::mouseUp(const juce::MouseEvent& e)
 {
-  //allow proper button state management
-  MidiButton::mouseUp(e);
-
   if (isEditable()) //Edit mode
   {
     editModeHandler(e);
   }
   else //Normal behaviour
   {
+    //allow proper button state management
+    MidiButton::mouseUp(e);
+
     listeners.call([this](MidiButtonListener& l)
     { 
       l.midiButtonReleased(value);

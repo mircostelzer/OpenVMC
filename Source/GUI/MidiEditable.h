@@ -22,15 +22,26 @@
 class MidiEditable
 {
 public:
-  
+  enum class MessageType
+  {
+    Note,
+    CC
+  };
+
   virtual int getValue() { return 0; }
   virtual void setValue(int newValue) {}
   virtual int getCCType() { return 0; }
   virtual void setCCType(int newType) {}
   virtual int getVelocity() { return 0; }
   virtual void setVelocity(int newVelocity) {}
+  MessageType getMessageType() { return messageType; }
+
+  bool isEditable() { return editable; }
+  void setEditable(bool newEditable) { editable = newEditable; }
 
 protected:
+  bool editable;
+  MessageType messageType;
 
   void editModeHandler(const juce::MouseEvent &e);
 

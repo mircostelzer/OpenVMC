@@ -14,6 +14,7 @@ MidiPercussionButton::MidiPercussionButton(int note) : MidiButton(note)
   {
     buttonType = ButtonType::Percussion;
     setComponentID("percussion");
+    messageType = MidiEditable::MessageType::Note;
   }
 
 void MidiPercussionButton::mouseDown(const juce::MouseEvent &e)

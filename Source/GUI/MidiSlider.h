@@ -22,7 +22,7 @@
  * paramaters that are triggered by a separate button
  */
 class MidiSlider  : public juce::Slider,
-                    protected MidiEditable
+                    public MidiEditable
 {
 public:
     MidiSlider(int ccType);
@@ -40,26 +40,21 @@ public:
 
   void setCCValue(int newValue) { ccVal = newValue; }
 
-  int getCCType() { return ccType; }
+  int getCCType() override { return ccType; }
 
-  void setCCType(int newType) { ccType = newType; }
-
-  bool isEditable() { return editable; }
-
-  void setEditable(bool newEditable) { editable = newEditable; }
+  void setCCType(int newType) override { ccType = newType; }
 
 private:
 
     void valueChanged() override;
+
+    void mouseDrag(const juce::MouseEvent &e) override;
 
     void mouseUp(const juce::MouseEvent &e) override;
 
     juce::ListenerList<MidiSliderListener> listeners;
     int ccType;
     int ccVal;
-
-    //flag used when switching to edit mode
-    bool editable = false;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (MidiSlider);
 };
