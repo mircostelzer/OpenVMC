@@ -31,18 +31,31 @@ void MidiLookAndFeel::drawButtonBackground(
     bool shouldDrawButtonAsDown)
 {
   juce::String buttonType = button.getComponentID();
-  if (buttonType == "note")
+
+  auto* typedButton = dynamic_cast<MidiButton*>(&button);
+
+  jassert(typedButton != nullptr);
+
+  if (typedButton == nullptr)
+    return;
+
+  switch (typedButton->getButtonType())
   {
-    drawNoteButton(g, button, shouldDrawButtonAsHighlighted, shouldDrawButtonAsDown);
-  } else if (buttonType == "percussion")
-  {
-    drawPercussionButton(g, button, shouldDrawButtonAsHighlighted, shouldDrawButtonAsDown);
-  } else if (buttonType == "toggle")
-  {
-    drawToggleButton(g, button, shouldDrawButtonAsHighlighted, shouldDrawButtonAsDown);
-  } else
-  {
-    DBG("No button type specified");
+    case MidiButton::ButtonType::Note:
+      drawNoteButton(g, button, shouldDrawButtonAsHighlighted, shouldDrawButtonAsDown);
+      break;
+    case MidiButton::ButtonType::Percussion:
+      drawPercussionButton(g, button, shouldDrawButtonAsHighlighted, shouldDrawButtonAsDown);
+      break;
+    case MidiButton::ButtonType::Toggle:
+      drawToggleButton(g, button, shouldDrawButtonAsHighlighted, shouldDrawButtonAsDown);
+      break;
+    case MidiButton::ButtonType::NoType:
+      return;
+    default:
+    {
+      DBG("No button type specified");
+    }
   }
 }
 
@@ -53,6 +66,13 @@ void MidiLookAndFeel::drawPercussionButton(
     bool highlighted,
     bool pressed)
 {
+    auto* percussionButton = dynamic_cast<MidiPercussionButton*>(&button);
+
+    jassert(percussionButton != nullptr);
+
+    if (percussionButton == nullptr)
+        return;
+
     g.fillAll(MidiTheme::background);
 
     auto bounds = button.getLocalBounds().toFloat().reduced(5.0f);
@@ -63,7 +83,7 @@ void MidiLookAndFeel::drawPercussionButton(
     // Outer glow
     // -----------------------------
 
-    if (highlighted || pressed)
+    if (!percussionButton->isEditable() && (highlighted || pressed))
     {
         for (int i = 4; i >= 1; --i)
         {
@@ -81,9 +101,11 @@ void MidiLookAndFeel::drawPercussionButton(
 
     auto frame = bounds.reduced(2.0f);
 
-    g.setColour((highlighted || pressed) ? accent : juce::Colour(0xff45515f));
+    g.setColour((!percussionButton->isEditable() && (highlighted || pressed)) 
+        ? accent 
+        : juce::Colour(0xff45515f));
 
-    g.drawRoundedRectangle(frame, 7.0f, pressed ? 3.0f : 2.0f);
+    g.drawRoundedRectangle(frame, 7.0f, (pressed && !percussionButton->isEditable()) ? 3.0f : 2.0f);
 
     // -----------------------------
     // Inner button
@@ -91,7 +113,7 @@ void MidiLookAndFeel::drawPercussionButton(
 
     auto inner = frame.reduced(4.0f);
 
-    auto gradientColour = pressed
+    auto gradientColour = (pressed && !percussionButton->isEditable())
             ? juce::Colour(0xff303a45)
             : juce::Colour(0xff252d36);
 
@@ -109,7 +131,7 @@ void MidiLookAndFeel::drawPercussionButton(
     g.fillRoundedRectangle(inner, 5.0f);
 
     // Small highlight
-    g.setColour(accent.withAlpha(pressed ? 0.8f : 0.15f));
+    g.setColour(accent.withAlpha((pressed && !percussionButton->isEditable()) ? 0.8f : 0.15f));
 
     g.drawRoundedRectangle(inner.reduced(1.0f), 4.0f, 1.0f);
 }
@@ -120,16 +142,25 @@ void MidiLookAndFeel::drawNoteButton(
     bool highlighted,
     bool pressed)
 {
+    auto* noteButton = dynamic_cast<MidiNoteButton*>(&button);
+
+    jassert(noteButton != nullptr);
+
+    if (noteButton == nullptr)
+        return;
+
     g.fillAll(MidiTheme::background);
 
     auto bounds = button.getLocalBounds().toFloat().reduced(4.0f);
 
-    auto bodyColour = 
-        pressed
-        ? MidiTheme::buttonPressed
-        : highlighted
-            ? MidiTheme::buttonDarkHover
-            : MidiTheme::buttonDark;
+    auto bodyColour =
+        noteButton->isEditable()
+        ? MidiTheme::buttonDark
+        : pressed
+            ? MidiTheme::buttonPressed
+            : highlighted
+                ? MidiTheme::buttonDarkHover
+                : MidiTheme::buttonDark;
 
     // Shadow
     g.setColour(juce::Colours::black.withAlpha(0.6f));
@@ -151,9 +182,9 @@ void MidiLookAndFeel::drawNoteButton(
     g.fillRoundedRectangle(bounds, 6.0f);
 
     // Border
-    g.setColour(pressed ? MidiTheme::red : juce::Colour(0xff4d5966));
+    g.setColour((pressed && !noteButton->isEditable()) ? MidiTheme::red : juce::Colour(0xff4d5966));
 
-    g.drawRoundedRectangle(bounds, 6.0f, pressed ? 2.0f : 1.0f);
+    g.drawRoundedRectangle(bounds, 6.0f, (pressed && !noteButton->isEditable()) ? 2.0f : 1.0f);
 }
 
 void MidiLookAndFeel::drawRotarySlider(

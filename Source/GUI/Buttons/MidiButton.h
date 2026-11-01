@@ -13,6 +13,7 @@
 #include <JuceHeader.h>
 #include "../../MidiButtonListener.h"
 #include "../MidiEditable.h"
+#include "../MidiTheme.h"
 
 //==============================================================================
 /** 

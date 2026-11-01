@@ -10,12 +10,13 @@
 
 #include "MidiPercussionButton.h"
 
-MidiPercussionButton::MidiPercussionButton(int note) : MidiButton(note) 
-  {
-    buttonType = ButtonType::Percussion;
-    setComponentID("percussion");
-    messageType = MidiEditable::MessageType::Note;
-  }
+MidiPercussionButton::MidiPercussionButton(int note) 
+: MidiButton(note)
+{
+  buttonType = ButtonType::Percussion;
+  setComponentID("percussion");
+  messageType = MidiEditable::MessageType::Note;
+}
 
 void MidiPercussionButton::mouseDown(const juce::MouseEvent &e)
 {
@@ -33,7 +34,7 @@ void MidiPercussionButton::mouseDown(const juce::MouseEvent &e)
 void MidiPercussionButton::mouseUp(const juce::MouseEvent &e)
 {
   //allow proper button state management
-  MidiButton::mouseDown(e);
+  MidiButton::mouseUp(e);
 
   if (isEditable()) //Edit mode
   {

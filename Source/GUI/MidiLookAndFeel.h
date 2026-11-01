@@ -13,6 +13,9 @@
 #include <JuceHeader.h>
 #include "MidiTheme.h"
 #include "Buttons/MidiButton.h"
+#include "Buttons/MidiPercussionButton.h"
+#include "Buttons/MidiNoteButton.h"
+#include "Buttons/MidiToggleButton.h"
 
 /**
  * Custom class with modern, launchpad style visual
