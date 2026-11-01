@@ -18,7 +18,7 @@ MidiToggleButton::MidiToggleButton(int value) : MidiButton(value)
 {
   buttonType = ButtonType::Toggle;
   setComponentID("toggle");
-  messageType = MidiEditable::MessageType::Note;
+  messageType = MidiEditable::MessageType::CC;
 
   //flip the toggle state and call the clicked() function automatically on mouse down
   setClickingTogglesState(true);
