@@ -30,33 +30,32 @@ void MidiLookAndFeel::drawButtonBackground(
     bool shouldDrawButtonAsHighlighted,
     bool shouldDrawButtonAsDown)
 {
-  juce::String buttonType = button.getComponentID();
+    //Dynamically check the type of button
+    auto* typedButton = dynamic_cast<MidiButton*>(&button);
 
-  auto* typedButton = dynamic_cast<MidiButton*>(&button);
+    jassert(typedButton != nullptr);
 
-  jassert(typedButton != nullptr);
+    if (typedButton == nullptr)
+        return;
 
-  if (typedButton == nullptr)
-    return;
-
-  switch (typedButton->getButtonType())
-  {
-    case MidiButton::ButtonType::Note:
-      drawNoteButton(g, button, shouldDrawButtonAsHighlighted, shouldDrawButtonAsDown);
-      break;
-    case MidiButton::ButtonType::Percussion:
-      drawPercussionButton(g, button, shouldDrawButtonAsHighlighted, shouldDrawButtonAsDown);
-      break;
-    case MidiButton::ButtonType::Toggle:
-      drawToggleButton(g, button, shouldDrawButtonAsHighlighted, shouldDrawButtonAsDown);
-      break;
-    case MidiButton::ButtonType::NoType:
-      return;
-    default:
+    switch (typedButton->getButtonType())
     {
-      DBG("No button type specified");
+        case MidiButton::ButtonType::Note:
+        drawNoteButton(g, button, shouldDrawButtonAsHighlighted, shouldDrawButtonAsDown);
+        break;
+        case MidiButton::ButtonType::Percussion:
+        drawPercussionButton(g, button, shouldDrawButtonAsHighlighted, shouldDrawButtonAsDown);
+        break;
+        case MidiButton::ButtonType::Toggle:
+        drawToggleButton(g, button, shouldDrawButtonAsHighlighted, shouldDrawButtonAsDown);
+        break;
+        case MidiButton::ButtonType::NoType:
+        return;
+        default:
+        {
+        DBG("No button type specified");
+        }
     }
-  }
 }
 
 
@@ -66,6 +65,7 @@ void MidiLookAndFeel::drawPercussionButton(
     bool highlighted,
     bool pressed)
 {
+    //Get access to the state of the button and check type
     auto* percussionButton = dynamic_cast<MidiPercussionButton*>(&button);
 
     jassert(percussionButton != nullptr);
@@ -142,6 +142,7 @@ void MidiLookAndFeel::drawNoteButton(
     bool highlighted,
     bool pressed)
 {
+    //Get access to the state of the button and check type
     auto* noteButton = dynamic_cast<MidiNoteButton*>(&button);
 
     jassert(noteButton != nullptr);
