@@ -13,6 +13,7 @@
 
 //==============================================================================
 ControllerComponent::ControllerComponent()
+  : startTime(juce::Time::getMillisecondCounterHiRes() * 0.001)
 {
   setOpaque(true);
 
@@ -45,6 +46,8 @@ ControllerComponent::ControllerComponent()
   addAndMakeVisible(scene);
 
   setSize(600, 400);
+
+  startTimer(1);
 }
 
 ControllerComponent::~ControllerComponent()
@@ -65,8 +68,8 @@ void ControllerComponent::resized()
 void ControllerComponent::midiButtonPressed(int note)
 {
   auto messageOn = juce::MidiMessage::noteOn(1, note, (juce::uint8) 100);
-  messageOn.setTimeStamp(juce::Time::getMillisecondCounterHiRes() * 0.001);
-  virtualOutput->sendMessageNow(messageOn);
+  messageOn.setTimeStamp(juce::Time::getMillisecondCounterHiRes() * 0.001 - startTime);
+  addMessageToBuffer(messageOn);
 
   juce::String str = juce::MidiMessage::getMidiNoteName(note, true, true, 4) + " note on message sent";
 
@@ -76,8 +79,8 @@ void ControllerComponent::midiButtonPressed(int note)
 void ControllerComponent::midiButtonReleased(int note)
 {
   auto messageOff = juce::MidiMessage::noteOff(1, note);
-  messageOff.setTimeStamp(juce::Time::getMillisecondCounterHiRes() * 0.001);
-  virtualOutput->sendMessageNow(messageOff);
+  messageOff.setTimeStamp(juce::Time::getMillisecondCounterHiRes() * 0.001 - startTime);
+  addMessageToBuffer(messageOff);
 
   juce::String str = juce::MidiMessage::getMidiNoteName(note, true, true, 4) + " note off message sent";
 
@@ -87,16 +90,17 @@ void ControllerComponent::midiButtonReleased(int note)
 void ControllerComponent::percussionButtonPressed(int note)
 {
   auto messageOn = juce::MidiMessage::noteOn(1, note, (juce::uint8) 100);
-  messageOn.setTimeStamp(juce::Time::getMillisecondCounterHiRes() * 0.001);
-  virtualOutput->sendMessageNow(messageOn);
+  messageOn.setTimeStamp(juce::Time::getMillisecondCounterHiRes() * 0.001 - startTime);
+  addMessageToBuffer(messageOn);
 
   juce::String str = juce::MidiMessage::getMidiNoteName(note, true, true, 4) + " note on message sent";
 
   DBG(str);
 
   auto messageOff = juce::MidiMessage::noteOff(1, note);
-  messageOff.setTimeStamp(juce::Time::getMillisecondCounterHiRes() * 0.001);
-  virtualOutput->sendMessageNow(messageOff);
+  //schedule note off after 100 ms
+  messageOff.setTimeStamp(messageOn.getTimeStamp() + 0.1);
+  addMessageToBuffer(messageOff);
 
   str = juce::MidiMessage::getMidiNoteName(note, true, true, 4) + " note off message sent";
 
@@ -107,7 +111,7 @@ void ControllerComponent::toggleButtonPressed(int value, bool toggleState)
 {
   auto message = juce::MidiMessage::controllerEvent(1, value, (toggleState ? 127 : 0) ); 
   message.setTimeStamp(juce::Time::getMillisecondCounterHiRes() * 0.001);
-  virtualOutput->sendMessageNow(message);
+  addMessageToBuffer(message);
 
 
   juce::String name (juce::MidiMessage::getControllerName (message.getControllerNumber()));
@@ -124,7 +128,7 @@ void ControllerComponent::sliderValueChanged(int ccType, int ccVal)
 {
   auto controlMessage = juce::MidiMessage::controllerEvent(1, ccType, ccVal);
   controlMessage.setTimeStamp(juce::Time::getMillisecondCounterHiRes() * 0.001);
-  virtualOutput->sendMessageNow(controlMessage);
+  addMessageToBuffer(controlMessage);
 
   juce::String name (juce::MidiMessage::getControllerName (controlMessage.getControllerNumber()));
 
@@ -186,4 +190,28 @@ void ControllerComponent::populateDefault()
     sliderGroup->addListener(this);
     scene.addGroup(sliderGroup.release());
 
+}
+
+// Process the MIDI messages in the buffer according to their timestamp
+void ControllerComponent::timerCallback()
+{
+    auto currentTime = juce::Time::getMillisecondCounterHiRes() * 0.001 - startTime;
+    auto currentSampleNumber = (int) (currentTime * sampleRate);
+    for (const auto metadata : midiBuffer)
+    {
+        if (metadata.samplePosition > currentSampleNumber)
+            break;
+        auto message = metadata.getMessage();
+        message.setTimeStamp (metadata.samplePosition / sampleRate);
+        virtualOutput->sendMessageNow(message);
+    }
+    midiBuffer.clear (previousSampleNumber, currentSampleNumber - previousSampleNumber);
+    previousSampleNumber = currentSampleNumber;
+}
+
+void ControllerComponent::addMessageToBuffer(const juce::MidiMessage& message)
+{
+    auto timestamp = message.getTimeStamp();
+    auto sampleNumber = (int) (timestamp * sampleRate);
+    midiBuffer.addEvent(message, sampleNumber);
 }

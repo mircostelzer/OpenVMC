@@ -54,7 +54,6 @@ The project is still evolving, and the following features are planned for future
 - Further refinements of the controls and interface, including more control types and improved visual feedback.
 - Support for additional MIDI message types, such as pitch bend and aftertouch.
 - Cross-platform testing and improvements, especially for Linux and macOS.
-- Optimization of the 
 
 ## Contributing
 
