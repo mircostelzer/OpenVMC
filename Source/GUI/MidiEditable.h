@@ -36,11 +36,11 @@ public:
   virtual void setVelocity(int newVelocity) {}
   MessageType getMessageType() { return messageType; }
 
-  bool isEditable() { return editable; }
+  bool isEditable() const noexcept { return editable; }
   void setEditable(bool newEditable) { editable = newEditable; }
 
 protected:
-  bool editable;
+  bool editable = false;
   MessageType messageType;
 
   void editModeHandler(const juce::MouseEvent &e);

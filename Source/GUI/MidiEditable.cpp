@@ -26,7 +26,7 @@ void MidiEditable::editModeHandler(const juce::MouseEvent &e)
   
       for (int i=0; i<128; i++)
       {
-        noteSubMenu.addItem(i+1, juce::MidiMessage::getMidiNoteName(i, true, true, 4));
+        noteSubMenu.addItem(i+1, juce::MidiMessage::getMidiNoteName(i, true, true, 3));
         velocitySubMenu.addItem(128 + i + 1, juce::String(i));
       }
   

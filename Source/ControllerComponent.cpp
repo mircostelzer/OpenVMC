@@ -70,10 +70,6 @@ void ControllerComponent::midiButtonPressed(int note)
   auto messageOn = juce::MidiMessage::noteOn(1, note, (juce::uint8) 100);
   messageOn.setTimeStamp(juce::Time::getMillisecondCounterHiRes() * 0.001 - startTime);
   addMessageToBuffer(messageOn);
-
-  juce::String str = juce::MidiMessage::getMidiNoteName(note, true, true, 4) + " note on message sent";
-
-  DBG(str);
 }
 
 void ControllerComponent::midiButtonReleased(int note)
@@ -81,63 +77,33 @@ void ControllerComponent::midiButtonReleased(int note)
   auto messageOff = juce::MidiMessage::noteOff(1, note);
   messageOff.setTimeStamp(juce::Time::getMillisecondCounterHiRes() * 0.001 - startTime);
   addMessageToBuffer(messageOff);
-
-  juce::String str = juce::MidiMessage::getMidiNoteName(note, true, true, 4) + " note off message sent";
-
-  DBG(str);
 }
 
 void ControllerComponent::percussionButtonPressed(int note)
 {
-  auto messageOn = juce::MidiMessage::noteOn(1, note, (juce::uint8) 100);
+  // Percussions usually on channel 10
+  auto messageOn = juce::MidiMessage::noteOn(10, note, (juce::uint8) 100);
   messageOn.setTimeStamp(juce::Time::getMillisecondCounterHiRes() * 0.001 - startTime);
   addMessageToBuffer(messageOn);
 
-  juce::String str = juce::MidiMessage::getMidiNoteName(note, true, true, 4) + " note on message sent";
-
-  DBG(str);
-
-  auto messageOff = juce::MidiMessage::noteOff(1, note);
+  auto messageOff = juce::MidiMessage::noteOff(10, note);
   //schedule note off after 100 ms
   messageOff.setTimeStamp(messageOn.getTimeStamp() + 0.1);
   addMessageToBuffer(messageOff);
-
-  str = juce::MidiMessage::getMidiNoteName(note, true, true, 4) + " note off message sent";
-
-  DBG(str);
 }
 
 void ControllerComponent::toggleButtonPressed(int value, bool toggleState)
 {
   auto message = juce::MidiMessage::controllerEvent(1, value, (toggleState ? 127 : 0) ); 
-  message.setTimeStamp(juce::Time::getMillisecondCounterHiRes() * 0.001);
+  message.setTimeStamp(juce::Time::getMillisecondCounterHiRes() * 0.001 - startTime);
   addMessageToBuffer(message);
-
-
-  juce::String name (juce::MidiMessage::getControllerName (message.getControllerNumber()));
-
-  if (name.isEmpty())
-      name = "[" + juce::String (message.getControllerNumber()) + "]";
-
-  juce::String str = juce::String("Controller " + name + ": " + juce::String (message.getControllerValue()));
-
-  DBG(str);
 }
 
 void ControllerComponent::sliderValueChanged(int ccType, int ccVal)
 {
   auto controlMessage = juce::MidiMessage::controllerEvent(1, ccType, ccVal);
-  controlMessage.setTimeStamp(juce::Time::getMillisecondCounterHiRes() * 0.001);
+  controlMessage.setTimeStamp(juce::Time::getMillisecondCounterHiRes() * 0.001 - startTime);
   addMessageToBuffer(controlMessage);
-
-  juce::String name (juce::MidiMessage::getControllerName (controlMessage.getControllerNumber()));
-
-  if (name.isEmpty())
-      name = "[" + juce::String (controlMessage.getControllerNumber()) + "]";
-
-  juce::String str = juce::String("Controller " + name + ": " + juce::String (controlMessage.getControllerValue()));
-
-  DBG(str);
 }
 
 void ControllerComponent::populateDefault()
@@ -203,6 +169,7 @@ void ControllerComponent::timerCallback()
             break;
         auto message = metadata.getMessage();
         message.setTimeStamp (metadata.samplePosition / sampleRate);
+        DBG(message.getDescription());
         virtualOutput->sendMessageNow(message);
     }
     midiBuffer.clear (previousSampleNumber, currentSampleNumber - previousSampleNumber);
