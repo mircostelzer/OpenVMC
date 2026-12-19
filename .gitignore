@@ -61,6 +61,8 @@ profile
 **/.idea
 extras/Projucer/JUCECompileEngine.dylib
 
+**/Dist
+
 .idea
 **/cmake-build*
 
