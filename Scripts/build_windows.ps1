@@ -31,7 +31,7 @@ if (-not $MSBuild)
 
 if (-not $MSBuild) 
 {
-    throw "MSBuild not found. Run this script from Developer PowerShell for Visual Studio."
+    throw "MSBuild not found. Run this script from Developer PowerShell for Visual Studio or add MSBuild to PATH."
 }
 
 Write-Host "Solution: $Solution"

@@ -34,8 +34,7 @@ Copy-Item $Executable.FullName $OutputDir
 
 # Include DLLs, docs and required external resources
 Get-ChildItem -Path $Executable.DirectoryName -Filter "*.dll" |
-ForEach-Object 
-{
+ForEach-Object {
     Copy-Item $_.FullName $OutputDir
 }
 
